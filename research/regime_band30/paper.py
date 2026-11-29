@@ -1,6 +1,7 @@
 """Read-only Bitget 4h Regime Band-30 forward PAPER. Never calls bot.main or live."""
 from __future__ import annotations
 import argparse
+import copy
 import json
 import math
 import time
@@ -265,6 +266,59 @@ def tick(state,now,ob):
     return True
 
 
+SHADOW_SCHEMA="h054.band_challenger.first_seen.v1"
+
+def advance_research_shadows(state,now,ob):
+    """Equal-start, quote-costed 20/25/30pp comparison. Never mutate PAPER books.
+    
+    A new cohort starts on its first successful parity-checked observation.
+    No historical fills, no new exchange calls, no production promotion.
+    """
+    trace=ob.get("decision_trace") or {}
+    cohort=state.get("research_shadows")
+    if not trace.get("actual_signal_parity") or trace.get("candle_ms")!=ob["candle_ms"]:
+        if cohort:
+            cohort.setdefault("skipped",[]).append({"observed_ms":now,"reason":"TRACE_UNAVAILABLE_OR_MISMATCH"})
+        return
+    targets=trace.get("shadow_alternative_signals_not_pnl") or {}
+    targets={"30pp":ob["weights"],"20pp":targets.get("20pp"),"25pp":targets.get("25pp")}
+    if any(not isinstance(t,dict) for t in targets.values()):
+        if cohort:
+            cohort.setdefault("skipped",[]).append({"observed_ms":now,"reason":"ALTERNATIVE_TARGET_MISSING"})
+        return
+    candidate=copy.deepcopy(cohort) if cohort else {
+        "schema":SHADOW_SCHEMA,"started_ms":now,"ends_ms":state["end_ms"],
+        "research_only":True,"paper_approved":False,"live_approved":False,
+        "books":{name:seed(now) for name in targets},"skipped":[]}
+    if candidate["schema"]!=SHADOW_SCHEMA:
+        raise ValueError("SHADOW_SCHEMA")
+    for name,book in candidate["books"].items():
+        book["end_ms"]=candidate["ends_ms"]
+        shadow_ob={"candle_ms":ob["candle_ms"],"quotes":ob["quotes"],"weights":targets[name]}
+        tick(book,now,shadow_ob)
+    # Atomic with respect to all matched research books.
+    state["research_shadows"]=candidate
+
+
+def research_shadow_summary(state):
+    cohort=state.get("research_shadows")
+    if not cohort:
+        return {"status":"WAITING_FIRST_PARITY_OBSERVATION","research_only":True}
+    books={}
+    for name,book in cohort["books"].items():
+        last=book["ticks"][-1] if book["ticks"] else {}
+        nav=last.get("nav",INITIAL)
+        books[name]={"observations":len(book["ticks"]),"trades":len(book["trades"]),
+                     "nav":nav,"return_pct":100*(nav/INITIAL-1),
+                     "gap_count":sum(g["count"] for g in book.get("continuity_gaps",[]))}
+    return {"schema":SHADOW_SCHEMA,"status":"OBSERVED_RESEARCH_ONLY",
+            "research_only":True,"paper_approved":False,"live_approved":False,
+            "fill_assumption":"OBSERVED_TOP_OF_BOOK_PLUS_SAME_FEES_NOT_EXECUTABLE_DEPTH",
+            "started_ms":cohort["started_ms"],"ends_ms":cohort["ends_ms"],
+            "skipped":len(cohort["skipped"]),"books":books,
+            "errors":state.get("research_shadow_errors",[])}
+
+
 def run(mode,state_path,out,now=None,snapshot_fn=snapshot):
     now=int(time.time()*1000) if now is None else now
     if mode=="start":
@@ -279,7 +333,15 @@ def run(mode,state_path,out,now=None,snapshot_fn=snapshot):
     if state["schema"]!=SCHEMA:raise ValueError("STATE_SCHEMA")
     if state["finalized"]:return state
     try:
-        tick(state,now,snapshot_fn(now))
+        ob=snapshot_fn(now)
+        updated=tick(state,now,ob)
+        if updated:
+            try:
+                advance_research_shadows(state,now,ob)
+            except Exception as exc:
+                # A challenger error never rolls back the original observation.
+                state.setdefault("research_shadow_errors",[]).append(
+                    {"observed_ms":now,"error":type(exc).__name__,"message":str(exc)[:150]})
     except Exception as exc:
         state["outages"].append({"observed_ms":now,"error":type(exc).__name__,
                                  "message":str(exc)[:150]})
@@ -300,6 +362,7 @@ def run(mode,state_path,out,now=None,snapshot_fn=snapshot):
              "nav":nav,"return_pct":100*(nav/INITIAL-1),
              "decision_trace":(state["ticks"][-1].get("decision_trace")
                                if state["ticks"] else None),
+             "research_shadows":research_shadow_summary(state),
              "observations":len(state["ticks"]),"trades":len(state["trades"]),
              "outages":len(state["outages"]),"finalized":state["finalized"],
              "healthy":bool(state["ticks"]) and state["ticks"][-1]["observed_ms"]==now and lag_bars==0 and not new_gaps,
