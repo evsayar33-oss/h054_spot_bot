@@ -16,6 +16,31 @@ def snap(now):
 
 
 class PaperTests(unittest.TestCase):
+    def test_shadow_cohort_equal_start_and_no_backfill_or_control_mutation(self):
+        from paper import advance_research_shadows, research_shadow_summary
+        import copy
+        t=200*BAR
+        s=seed(t)
+        tick(s,t,snap(t))  # pre-upgrade observation is never replayed
+        x=snap(t+BAR)
+        x["decision_trace"]={"actual_signal_parity":True,"candle_ms":x["candle_ms"],
+             "shadow_alternative_signals_not_pnl":{
+                "20pp":{k:(0.25 if k==SYMBOLS[1] else 0.) for k in SYMBOLS},
+                "25pp":{k:0. for k in SYMBOLS}}}
+        tick(s,t+BAR,x)
+        original=copy.deepcopy(s)
+        advance_research_shadows(s,t+BAR,x)
+        self.assertEqual({k:v for k,v in s.items() if k!="research_shadows"},original)
+        report=research_shadow_summary(s)
+        self.assertEqual(report["started_ms"],t+BAR)
+        self.assertEqual({b["observations"] for b in report["books"].values()},{1})
+        self.assertEqual(report["books"]["25pp"]["trades"],0)
+        self.assertGreater(report["books"]["20pp"]["trades"],0)
+        self.assertFalse(report["paper_approved"])
+        # Duplicate OHLC candle cannot create another observation.
+        advance_research_shadows(s,t+BAR,x)
+        self.assertEqual({b["observations"] for b in research_shadow_summary(s)["books"].values()},{1})
+
     def test_buy_spread_fee_and_no_duplicate(self):
         t=200*BAR;s=seed(t)
         self.assertTrue(tick(s,t,snap(t)))
