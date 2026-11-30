@@ -28,7 +28,7 @@
   ],
   "end_ms": 1802547247202,
   "finalized": false,
-  "last_candle_ms": 1795996800000,
+  "last_candle_ms": 1796011200000,
   "outages": [
     {
       "error": "ValueError",
@@ -63,7 +63,7 @@
         "cash": 10000.0,
         "end_ms": 1802547247202,
         "finalized": false,
-        "last_candle_ms": 1795996800000,
+        "last_candle_ms": 1796011200000,
         "outages": [],
         "qty": {
           "BNB/USDT": 0.0,
@@ -238,6 +238,64 @@
                 "top_ask_notional_usdt": 3293.64035,
                 "top_bid_notional_usdt": 2073.321096,
                 "ts": 1796012001116
+              }
+            },
+            "trades": 0,
+            "weights": {
+              "BNB/USDT": 0.0,
+              "BTC/USDT": 0.0,
+              "ETH/USDT": 0.0,
+              "SOL/USDT": 0.0
+            }
+          },
+          {
+            "candle_ms": 1796011200000,
+            "nav": 10000.0,
+            "observed_ms": 1796026267303,
+            "quotes": {
+              "BNB/USDT": {
+                "ask": 554.53,
+                "ask_size": 5.7012,
+                "bid": 554.49,
+                "bid_size": 0.1684,
+                "received_ms": 1796026410977,
+                "source": "bitget_spot_orderbook",
+                "top_ask_notional_usdt": 3161.486436,
+                "top_bid_notional_usdt": 93.376116,
+                "ts": 1796026410480
+              },
+              "BTC/USDT": {
+                "ask": 59660.01,
+                "ask_size": 0.480998,
+                "bid": 59660.0,
+                "bid_size": 0.419955,
+                "received_ms": 1796026410649,
+                "source": "bitget_spot_orderbook",
+                "top_ask_notional_usdt": 28696.34549,
+                "top_bid_notional_usdt": 25054.5153,
+                "ts": 1796026410012
+              },
+              "ETH/USDT": {
+                "ask": 1662.93,
+                "ask_size": 18.6859,
+                "bid": 1662.92,
+                "bid_size": 9.4359,
+                "received_ms": 1796026410759,
+                "source": "bitget_spot_orderbook",
+                "top_ask_notional_usdt": 31073.343687,
+                "top_bid_notional_usdt": 15691.146828,
+                "ts": 1796026410162
+              },
+              "SOL/USDT": {
+                "ask": 71.77,
+                "ask_size": 16.9929,
+                "bid": 71.76,
+                "bid_size": 136.264,
+                "received_ms": 1796026410867,
+                "source": "bitget_spot_orderbook",
+                "top_ask_notional_usdt": 1219.580433,
+                "top_bid_notional_usdt": 9778.30464,
+                "ts": 1796026410463
               }
             },
             "trades": 0,
@@ -255,7 +313,7 @@
         "cash": 10000.0,
         "end_ms": 1802547247202,
         "finalized": false,
-        "last_candle_ms": 1795996800000,
+        "last_candle_ms": 1796011200000,
         "outages": [],
         "qty": {
           "BNB/USDT": 0.0,
@@ -430,6 +488,64 @@
                 "top_ask_notional_usdt": 3293.64035,
                 "top_bid_notional_usdt": 2073.321096,
                 "ts": 1796012001116
+              }
+            },
+            "trades": 0,
+            "weights": {
+              "BNB/USDT": 0.0,
+              "BTC/USDT": 0.0,
+              "ETH/USDT": 0.0,
+              "SOL/USDT": 0.0
+            }
+          },
+          {
+            "candle_ms": 1796011200000,
+            "nav": 10000.0,
+            "observed_ms": 1796026267303,
+            "quotes": {
+              "BNB/USDT": {
+                "ask": 554.53,
+                "ask_size": 5.7012,
+                "bid": 554.49,
+                "bid_size": 0.1684,
+                "received_ms": 1796026410977,
+                "source": "bitget_spot_orderbook",
+                "top_ask_notional_usdt": 3161.486436,
+                "top_bid_notional_usdt": 93.376116,
+                "ts": 1796026410480
+              },
+              "BTC/USDT": {
+                "ask": 59660.01,
+                "ask_size": 0.480998,
+                "bid": 59660.0,
+                "bid_size": 0.419955,
+                "received_ms": 1796026410649,
+                "source": "bitget_spot_orderbook",
+                "top_ask_notional_usdt": 28696.34549,
+                "top_bid_notional_usdt": 25054.5153,
+                "ts": 1796026410012
+              },
+              "ETH/USDT": {
+                "ask": 1662.93,
+                "ask_size": 18.6859,
+                "bid": 1662.92,
+                "bid_size": 9.4359,
+                "received_ms": 1796026410759,
+                "source": "bitget_spot_orderbook",
+                "top_ask_notional_usdt": 31073.343687,
+                "top_bid_notional_usdt": 15691.146828,
+                "ts": 1796026410162
+              },
+              "SOL/USDT": {
+                "ask": 71.77,
+                "ask_size": 16.9929,
+                "bid": 71.76,
+                "bid_size": 136.264,
+                "received_ms": 1796026410867,
+                "source": "bitget_spot_orderbook",
+                "top_ask_notional_usdt": 1219.580433,
+                "top_bid_notional_usdt": 9778.30464,
+                "ts": 1796026410463
               }
             },
             "trades": 0,
@@ -447,7 +563,7 @@
         "cash": 10000.0,
         "end_ms": 1802547247202,
         "finalized": false,
-        "last_candle_ms": 1795996800000,
+        "last_candle_ms": 1796011200000,
         "outages": [],
         "qty": {
           "BNB/USDT": 0.0,
@@ -622,6 +738,64 @@
                 "top_ask_notional_usdt": 3293.64035,
                 "top_bid_notional_usdt": 2073.321096,
                 "ts": 1796012001116
+              }
+            },
+            "trades": 0,
+            "weights": {
+              "BNB/USDT": 0.0,
+              "BTC/USDT": 0.0,
+              "ETH/USDT": 0.0,
+              "SOL/USDT": 0.0
+            }
+          },
+          {
+            "candle_ms": 1796011200000,
+            "nav": 10000.0,
+            "observed_ms": 1796026267303,
+            "quotes": {
+              "BNB/USDT": {
+                "ask": 554.53,
+                "ask_size": 5.7012,
+                "bid": 554.49,
+                "bid_size": 0.1684,
+                "received_ms": 1796026410977,
+                "source": "bitget_spot_orderbook",
+                "top_ask_notional_usdt": 3161.486436,
+                "top_bid_notional_usdt": 93.376116,
+                "ts": 1796026410480
+              },
+              "BTC/USDT": {
+                "ask": 59660.01,
+                "ask_size": 0.480998,
+                "bid": 59660.0,
+                "bid_size": 0.419955,
+                "received_ms": 1796026410649,
+                "source": "bitget_spot_orderbook",
+                "top_ask_notional_usdt": 28696.34549,
+                "top_bid_notional_usdt": 25054.5153,
+                "ts": 1796026410012
+              },
+              "ETH/USDT": {
+                "ask": 1662.93,
+                "ask_size": 18.6859,
+                "bid": 1662.92,
+                "bid_size": 9.4359,
+                "received_ms": 1796026410759,
+                "source": "bitget_spot_orderbook",
+                "top_ask_notional_usdt": 31073.343687,
+                "top_bid_notional_usdt": 15691.146828,
+                "ts": 1796026410162
+              },
+              "SOL/USDT": {
+                "ask": 71.77,
+                "ask_size": 16.9929,
+                "bid": 71.76,
+                "bid_size": 136.264,
+                "received_ms": 1796026410867,
+                "source": "bitget_spot_orderbook",
+                "top_ask_notional_usdt": 1219.580433,
+                "top_bid_notional_usdt": 9778.30464,
+                "ts": 1796026410463
               }
             },
             "trades": 0,
@@ -9042,6 +9216,139 @@
           "top_ask_notional_usdt": 3293.64035,
           "top_bid_notional_usdt": 2073.321096,
           "ts": 1796012001116
+        }
+      },
+      "trades": 0,
+      "weights": {
+        "BNB/USDT": 0.0,
+        "BTC/USDT": 0.0,
+        "ETH/USDT": 0.0,
+        "SOL/USDT": 0.0
+      }
+    },
+    {
+      "candle_ms": 1796011200000,
+      "decision_trace": {
+        "actual_signal_parity": true,
+        "assets": {
+          "BNB/USDT": {
+            "above_sma200": false,
+            "after_10pp_weight": 0.0,
+            "annualized_vol": 0.5066640118672293,
+            "close": 555.16,
+            "eligible": false,
+            "final_30pp_weight": 0.0,
+            "momentum_votes": 0,
+            "preband_weight": 0.0,
+            "ret_90d": -0.19588644264194677,
+            "top_two": false
+          },
+          "BTC/USDT": {
+            "above_sma200": false,
+            "after_10pp_weight": 0.0,
+            "annualized_vol": 0.518006952408172,
+            "close": 59706.0,
+            "eligible": false,
+            "final_30pp_weight": 0.0,
+            "momentum_votes": 0,
+            "preband_weight": 0.0,
+            "ret_90d": -0.24068868846667335,
+            "top_two": false
+          },
+          "ETH/USDT": {
+            "above_sma200": false,
+            "after_10pp_weight": 0.0,
+            "annualized_vol": 0.6608641129846147,
+            "close": 1664.36,
+            "eligible": false,
+            "final_30pp_weight": 0.0,
+            "momentum_votes": 0,
+            "preband_weight": 0.0,
+            "ret_90d": -0.3268622550090191,
+            "top_two": false
+          },
+          "SOL/USDT": {
+            "above_sma200": false,
+            "after_10pp_weight": 0.0,
+            "annualized_vol": 0.6818701186911117,
+            "close": 71.75,
+            "eligible": false,
+            "final_30pp_weight": 0.0,
+            "momentum_votes": 0,
+            "preband_weight": 0.0,
+            "ret_90d": -0.304276156307573,
+            "top_two": false
+          }
+        },
+        "btc_above_sma200": false,
+        "btc_positive_90d": false,
+        "btc_regime_on": false,
+        "candle_ms": 1796011200000,
+        "historical_btc_regime_on_last_30_bars": 0,
+        "reason": "BTC_REGIME_OFF",
+        "shadow_alternative_signals_not_pnl": {
+          "20pp": {
+            "BNB/USDT": 0.0,
+            "BTC/USDT": 0.0,
+            "ETH/USDT": 0.0,
+            "SOL/USDT": 0.0
+          },
+          "25pp": {
+            "BNB/USDT": 0.0,
+            "BTC/USDT": 0.0,
+            "ETH/USDT": 0.0,
+            "SOL/USDT": 0.0
+          }
+        },
+        "signal_only": true,
+        "version": 1
+      },
+      "nav": 10000.0,
+      "observed_ms": 1796026267303,
+      "quotes": {
+        "BNB/USDT": {
+          "ask": 554.53,
+          "ask_size": 5.7012,
+          "bid": 554.49,
+          "bid_size": 0.1684,
+          "received_ms": 1796026410977,
+          "source": "bitget_spot_orderbook",
+          "top_ask_notional_usdt": 3161.486436,
+          "top_bid_notional_usdt": 93.376116,
+          "ts": 1796026410480
+        },
+        "BTC/USDT": {
+          "ask": 59660.01,
+          "ask_size": 0.480998,
+          "bid": 59660.0,
+          "bid_size": 0.419955,
+          "received_ms": 1796026410649,
+          "source": "bitget_spot_orderbook",
+          "top_ask_notional_usdt": 28696.34549,
+          "top_bid_notional_usdt": 25054.5153,
+          "ts": 1796026410012
+        },
+        "ETH/USDT": {
+          "ask": 1662.93,
+          "ask_size": 18.6859,
+          "bid": 1662.92,
+          "bid_size": 9.4359,
+          "received_ms": 1796026410759,
+          "source": "bitget_spot_orderbook",
+          "top_ask_notional_usdt": 31073.343687,
+          "top_bid_notional_usdt": 15691.146828,
+          "ts": 1796026410162
+        },
+        "SOL/USDT": {
+          "ask": 71.77,
+          "ask_size": 16.9929,
+          "bid": 71.76,
+          "bid_size": 136.264,
+          "received_ms": 1796026410867,
+          "source": "bitget_spot_orderbook",
+          "top_ask_notional_usdt": 1219.580433,
+          "top_bid_notional_usdt": 9778.30464,
+          "ts": 1796026410463
         }
       },
       "trades": 0,
