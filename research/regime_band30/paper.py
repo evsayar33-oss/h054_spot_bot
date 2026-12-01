@@ -156,34 +156,48 @@ def _fresh_orderbook_quotes(ex, symbols, clock_ms=None):
     return result
 
 
-def snapshot(now_ms):
+def snapshot(now_ms, research_state=None):
     import ccxt
     ex=ccxt.bitget({"enableRateLimit":True,"timeout":20000})
     frames={}
     anchor=int(pd.Timestamp("2025-01-01",tz="UTC").timestamp()*1000)
+    research_errors=[]
     for sym in SYMBOLS:
-        cursor=anchor
-        rows=[]
-        for _ in range(300):
-            batch=_fetch_retry(ex.fetch_ohlcv,sym,"4h",since=cursor,limit=200)
-            # Avoid bursts across four full-history Bitget spot requests.
-            time.sleep(1.5)
-            if not batch:break
-            next_rows=[r for r in batch if int(r[0])>=cursor]
-            if not next_rows:raise ValueError("NON_PROGRESSING_SOURCE:"+sym)
-            rows.extend(next_rows)
-            cursor=int(next_rows[-1][0])+BAR
-            if cursor>now_ms-BAR:break
-        else:raise ValueError("SOURCE_PAGE_LIMIT:"+sym)
-        df=pd.DataFrame(rows,columns=["ts","o","h","l","c","v"])
-        df=df.loc[df.ts+BAR<=now_ms].copy()
-        if len(df)<1201:
-            raise ValueError(f"INSUFFICIENT_WARMUP:{sym}:{len(df)}")
-        df=_repair_missing_candles(ex,sym,df)
-        if not np.isfinite(df[["o","h","l","c","v"]].to_numpy(float)).all() or (df.c<=0).any():
-            raise ValueError("BAD_PRICES:"+sym)
-        df.index=pd.to_datetime(df.pop("ts"),unit="ms",utc=True)
-        frames[sym]=df
+        try:
+            cursor=anchor
+            rows=[]
+            for _ in range(300):
+                batch=_fetch_retry(ex.fetch_ohlcv,sym,"4h",since=cursor,limit=200)
+                # Avoid bursts across four full-history Bitget spot requests.
+                time.sleep(1.5)
+                if not batch:break
+                next_rows=[r for r in batch if int(r[0])>=cursor]
+                if not next_rows:raise ValueError("NON_PROGRESSING_SOURCE:"+sym)
+                rows.extend(next_rows)
+                cursor=int(next_rows[-1][0])+BAR
+                if cursor>now_ms-BAR:break
+            else:raise ValueError("SOURCE_PAGE_LIMIT:"+sym)
+            df=pd.DataFrame(rows,columns=["ts","o","h","l","c","v"])
+            df=df.loc[df.ts+BAR<=now_ms].copy()
+            # Short listings may still produce independent marks. The full
+            # portfolio warmup is checked after gathering all symbols.
+            if len(df)<1201:
+                research_errors.append(f"INSUFFICIENT_WARMUP:{sym}:{len(df)}")
+            if research_state is not None and len(df) and not df.ts.duplicated().any():
+                try:
+                    from independent_marks import observe
+                except ImportError:
+                    from .independent_marks import observe
+                observe(research_state,sym,df,now_ms)
+            if len(df)<1201:continue
+            df=_repair_missing_candles(ex,sym,df)
+            if not np.isfinite(df[["o","h","l","c","v"]].to_numpy(float)).all() or (df.c<=0).any():
+                raise ValueError("BAD_PRICES:"+sym)
+            df.index=pd.to_datetime(df.pop("ts"),unit="ms",utc=True)
+            frames[sym]=df
+        except Exception as exc:
+            research_errors.append(f"{sym}:{type(exc).__name__}:{str(exc)[:100]}")
+    if research_errors:raise ValueError(";".join(research_errors))
     if any(not frames[s].index.equals(frames[SYMBOLS[0]].index) for s in SYMBOLS):
         raise ValueError("MISALIGNED_CANDLES")
     last=int(frames[SYMBOLS[0]].index[-1].timestamp()*1000)
@@ -333,7 +347,7 @@ def run(mode,state_path,out,now=None,snapshot_fn=snapshot):
     if state["schema"]!=SCHEMA:raise ValueError("STATE_SCHEMA")
     if state["finalized"]:return state
     try:
-        ob=snapshot_fn(now)
+        ob=snapshot_fn(now,research_state=state) if snapshot_fn is snapshot else snapshot_fn(now)
         updated=tick(state,now,ob)
         if updated:
             try:
@@ -363,6 +377,7 @@ def run(mode,state_path,out,now=None,snapshot_fn=snapshot):
              "decision_trace":(state["ticks"][-1].get("decision_trace")
                                if state["ticks"] else None),
              "research_shadows":research_shadow_summary(state),
+             "independent_marks":state.get("independent_marks",{}),
              "observations":len(state["ticks"]),"trades":len(state["trades"]),
              "outages":len(state["outages"]),"finalized":state["finalized"],
              "healthy":bool(state["ticks"]) and state["ticks"][-1]["observed_ms"]==now and lag_bars==0 and not new_gaps,

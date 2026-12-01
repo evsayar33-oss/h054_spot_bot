@@ -43,3 +43,8 @@ Bu, quant_lab'de ileri testte (walk-forward) **en kârlı** kabul edilen seçene
 - `decisions/registry.json` explicitly allows `H054-MOM2` in simulation only (`PAPER_ACCEPT`) with an exact strategy config match. `LIVE` requires a separately reviewed, current `live_verdict: ACCEPT` and `live_validated_at` field; no LIVE acceptance is shipped.
 - Regime Band-30 remains an independent Bitget spot PAPER observer. If GitHub Actions skips a candle, the next valid observation records the exact missed 4h count in `continuity_gaps`, without inventing contemporaneous order books, historical fills or returns. Run status goes red for newly detected gaps or stale latest candle. Existing 4 historical outages remain unchanged.
 - A successful GitHub Actions job is **not** proof of uninterrupted market observations or delivered Telegram messages. Review ledger and Telegram logs after merge.
+
+## Araştırma Kapsamı ve Kontrol Alanı
+
+- Regime Band-30 PAPER özetindeki `independent_marks`: 4h, varlık başına momentum/ters momentum/ortalama karşılaştırması. 30/90/180/360/540/1080/1200 bar ayarları ayrı; yeterli olmayanlar `WAITING_WARMUP`. Sonraki gerçek 4h mumunun açılış/kapanış işareti kaydedilir. Bu, alım-satım PnL veya LIVE onayı değildir.
+- Orijinal 1200 bar, eşzamanlı fiyat, spread ve portföy güvenlik kontrolü değiştirilmedi. Kısa geçmişli varlık tüm portföy için uygun olmadığında diğer uygun gözlemler korunur.
