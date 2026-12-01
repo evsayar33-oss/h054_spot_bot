@@ -31,7 +31,7 @@
   "independent_marks": {
     "BNB/USDT": {
       "bars": 4192,
-      "last_checked": 1796142670769,
+      "last_checked": 1796143855751,
       "rules": {
         "mean_1080": {
           "missing": 0,
@@ -244,7 +244,7 @@
     },
     "BTC/USDT": {
       "bars": 4192,
-      "last_checked": 1796142670769,
+      "last_checked": 1796143855751,
       "rules": {
         "mean_1080": {
           "missing": 0,
@@ -457,7 +457,7 @@
     },
     "ETH/USDT": {
       "bars": 4192,
-      "last_checked": 1796142670769,
+      "last_checked": 1796143855751,
       "rules": {
         "mean_1080": {
           "missing": 0,
@@ -670,7 +670,7 @@
     },
     "SOL/USDT": {
       "bars": 4192,
-      "last_checked": 1796142670769,
+      "last_checked": 1796143855751,
       "rules": {
         "mean_1080": {
           "missing": 0,
