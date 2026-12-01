@@ -28,6 +28,860 @@
   ],
   "end_ms": 1802547247202,
   "finalized": false,
+  "independent_marks": {
+    "BNB/USDT": {
+      "bars": 4191,
+      "last_checked": 1796134256791,
+      "rules": {
+        "mean_1080": {
+          "missing": 0,
+          "n": 0,
+          "pending": null,
+          "status": "WAITING_WARMUP",
+          "sum_signed_gross": 0.0
+        },
+        "mean_1200": {
+          "missing": 0,
+          "n": 0,
+          "pending": null,
+          "status": "WAITING_WARMUP",
+          "sum_signed_gross": 0.0
+        },
+        "mean_180": {
+          "feature_ms": 1796112000000,
+          "missing": 0,
+          "n": 0,
+          "pending": {
+            "registered_ms": 1796134256791,
+            "side": -1,
+            "target_ms": 1796140800000
+          },
+          "status": "OBSERVING",
+          "sum_signed_gross": 0.0
+        },
+        "mean_30": {
+          "feature_ms": 1796112000000,
+          "missing": 0,
+          "n": 0,
+          "pending": {
+            "registered_ms": 1796134256791,
+            "side": 1,
+            "target_ms": 1796140800000
+          },
+          "status": "OBSERVING",
+          "sum_signed_gross": 0.0
+        },
+        "mean_360": {
+          "feature_ms": 1796112000000,
+          "missing": 0,
+          "n": 0,
+          "pending": {
+            "registered_ms": 1796134256791,
+            "side": -1,
+            "target_ms": 1796140800000
+          },
+          "status": "OBSERVING",
+          "sum_signed_gross": 0.0
+        },
+        "mean_540": {
+          "missing": 0,
+          "n": 0,
+          "pending": null,
+          "status": "WAITING_WARMUP",
+          "sum_signed_gross": 0.0
+        },
+        "mean_90": {
+          "feature_ms": 1796112000000,
+          "missing": 0,
+          "n": 0,
+          "pending": {
+            "registered_ms": 1796134256791,
+            "side": 1,
+            "target_ms": 1796140800000
+          },
+          "status": "OBSERVING",
+          "sum_signed_gross": 0.0
+        },
+        "momentum_1080": {
+          "missing": 0,
+          "n": 0,
+          "pending": null,
+          "status": "WAITING_WARMUP",
+          "sum_signed_gross": 0.0
+        },
+        "momentum_1200": {
+          "missing": 0,
+          "n": 0,
+          "pending": null,
+          "status": "WAITING_WARMUP",
+          "sum_signed_gross": 0.0
+        },
+        "momentum_180": {
+          "feature_ms": 1796112000000,
+          "missing": 0,
+          "n": 0,
+          "pending": {
+            "registered_ms": 1796134256791,
+            "side": -1,
+            "target_ms": 1796140800000
+          },
+          "status": "OBSERVING",
+          "sum_signed_gross": 0.0
+        },
+        "momentum_30": {
+          "feature_ms": 1796112000000,
+          "missing": 0,
+          "n": 0,
+          "pending": {
+            "registered_ms": 1796134256791,
+            "side": 1,
+            "target_ms": 1796140800000
+          },
+          "status": "OBSERVING",
+          "sum_signed_gross": 0.0
+        },
+        "momentum_360": {
+          "feature_ms": 1796112000000,
+          "missing": 0,
+          "n": 0,
+          "pending": {
+            "registered_ms": 1796134256791,
+            "side": -1,
+            "target_ms": 1796140800000
+          },
+          "status": "OBSERVING",
+          "sum_signed_gross": 0.0
+        },
+        "momentum_540": {
+          "missing": 0,
+          "n": 0,
+          "pending": null,
+          "status": "WAITING_WARMUP",
+          "sum_signed_gross": 0.0
+        },
+        "momentum_90": {
+          "feature_ms": 1796112000000,
+          "missing": 0,
+          "n": 0,
+          "pending": {
+            "registered_ms": 1796134256791,
+            "side": -1,
+            "target_ms": 1796140800000
+          },
+          "status": "OBSERVING",
+          "sum_signed_gross": 0.0
+        },
+        "reverse_1080": {
+          "missing": 0,
+          "n": 0,
+          "pending": null,
+          "status": "WAITING_WARMUP",
+          "sum_signed_gross": 0.0
+        },
+        "reverse_1200": {
+          "missing": 0,
+          "n": 0,
+          "pending": null,
+          "status": "WAITING_WARMUP",
+          "sum_signed_gross": 0.0
+        },
+        "reverse_180": {
+          "feature_ms": 1796112000000,
+          "missing": 0,
+          "n": 0,
+          "pending": {
+            "registered_ms": 1796134256791,
+            "side": 1,
+            "target_ms": 1796140800000
+          },
+          "status": "OBSERVING",
+          "sum_signed_gross": 0.0
+        },
+        "reverse_30": {
+          "feature_ms": 1796112000000,
+          "missing": 0,
+          "n": 0,
+          "pending": {
+            "registered_ms": 1796134256791,
+            "side": -1,
+            "target_ms": 1796140800000
+          },
+          "status": "OBSERVING",
+          "sum_signed_gross": 0.0
+        },
+        "reverse_360": {
+          "feature_ms": 1796112000000,
+          "missing": 0,
+          "n": 0,
+          "pending": {
+            "registered_ms": 1796134256791,
+            "side": 1,
+            "target_ms": 1796140800000
+          },
+          "status": "OBSERVING",
+          "sum_signed_gross": 0.0
+        },
+        "reverse_540": {
+          "missing": 0,
+          "n": 0,
+          "pending": null,
+          "status": "WAITING_WARMUP",
+          "sum_signed_gross": 0.0
+        },
+        "reverse_90": {
+          "feature_ms": 1796112000000,
+          "missing": 0,
+          "n": 0,
+          "pending": {
+            "registered_ms": 1796134256791,
+            "side": 1,
+            "target_ms": 1796140800000
+          },
+          "status": "OBSERVING",
+          "sum_signed_gross": 0.0
+        }
+      }
+    },
+    "BTC/USDT": {
+      "bars": 4191,
+      "last_checked": 1796134256791,
+      "rules": {
+        "mean_1080": {
+          "missing": 0,
+          "n": 0,
+          "pending": null,
+          "status": "WAITING_WARMUP",
+          "sum_signed_gross": 0.0
+        },
+        "mean_1200": {
+          "missing": 0,
+          "n": 0,
+          "pending": null,
+          "status": "WAITING_WARMUP",
+          "sum_signed_gross": 0.0
+        },
+        "mean_180": {
+          "feature_ms": 1796112000000,
+          "missing": 0,
+          "n": 0,
+          "pending": {
+            "registered_ms": 1796134256791,
+            "side": -1,
+            "target_ms": 1796140800000
+          },
+          "status": "OBSERVING",
+          "sum_signed_gross": 0.0
+        },
+        "mean_30": {
+          "feature_ms": 1796112000000,
+          "missing": 0,
+          "n": 0,
+          "pending": {
+            "registered_ms": 1796134256791,
+            "side": 1,
+            "target_ms": 1796140800000
+          },
+          "status": "OBSERVING",
+          "sum_signed_gross": 0.0
+        },
+        "mean_360": {
+          "feature_ms": 1796112000000,
+          "missing": 0,
+          "n": 0,
+          "pending": {
+            "registered_ms": 1796134256791,
+            "side": -1,
+            "target_ms": 1796140800000
+          },
+          "status": "OBSERVING",
+          "sum_signed_gross": 0.0
+        },
+        "mean_540": {
+          "missing": 0,
+          "n": 0,
+          "pending": null,
+          "status": "WAITING_WARMUP",
+          "sum_signed_gross": 0.0
+        },
+        "mean_90": {
+          "feature_ms": 1796112000000,
+          "missing": 0,
+          "n": 0,
+          "pending": {
+            "registered_ms": 1796134256791,
+            "side": 1,
+            "target_ms": 1796140800000
+          },
+          "status": "OBSERVING",
+          "sum_signed_gross": 0.0
+        },
+        "momentum_1080": {
+          "missing": 0,
+          "n": 0,
+          "pending": null,
+          "status": "WAITING_WARMUP",
+          "sum_signed_gross": 0.0
+        },
+        "momentum_1200": {
+          "missing": 0,
+          "n": 0,
+          "pending": null,
+          "status": "WAITING_WARMUP",
+          "sum_signed_gross": 0.0
+        },
+        "momentum_180": {
+          "feature_ms": 1796112000000,
+          "missing": 0,
+          "n": 0,
+          "pending": {
+            "registered_ms": 1796134256791,
+            "side": -1,
+            "target_ms": 1796140800000
+          },
+          "status": "OBSERVING",
+          "sum_signed_gross": 0.0
+        },
+        "momentum_30": {
+          "feature_ms": 1796112000000,
+          "missing": 0,
+          "n": 0,
+          "pending": {
+            "registered_ms": 1796134256791,
+            "side": 1,
+            "target_ms": 1796140800000
+          },
+          "status": "OBSERVING",
+          "sum_signed_gross": 0.0
+        },
+        "momentum_360": {
+          "feature_ms": 1796112000000,
+          "missing": 0,
+          "n": 0,
+          "pending": {
+            "registered_ms": 1796134256791,
+            "side": -1,
+            "target_ms": 1796140800000
+          },
+          "status": "OBSERVING",
+          "sum_signed_gross": 0.0
+        },
+        "momentum_540": {
+          "missing": 0,
+          "n": 0,
+          "pending": null,
+          "status": "WAITING_WARMUP",
+          "sum_signed_gross": 0.0
+        },
+        "momentum_90": {
+          "feature_ms": 1796112000000,
+          "missing": 0,
+          "n": 0,
+          "pending": {
+            "registered_ms": 1796134256791,
+            "side": -1,
+            "target_ms": 1796140800000
+          },
+          "status": "OBSERVING",
+          "sum_signed_gross": 0.0
+        },
+        "reverse_1080": {
+          "missing": 0,
+          "n": 0,
+          "pending": null,
+          "status": "WAITING_WARMUP",
+          "sum_signed_gross": 0.0
+        },
+        "reverse_1200": {
+          "missing": 0,
+          "n": 0,
+          "pending": null,
+          "status": "WAITING_WARMUP",
+          "sum_signed_gross": 0.0
+        },
+        "reverse_180": {
+          "feature_ms": 1796112000000,
+          "missing": 0,
+          "n": 0,
+          "pending": {
+            "registered_ms": 1796134256791,
+            "side": 1,
+            "target_ms": 1796140800000
+          },
+          "status": "OBSERVING",
+          "sum_signed_gross": 0.0
+        },
+        "reverse_30": {
+          "feature_ms": 1796112000000,
+          "missing": 0,
+          "n": 0,
+          "pending": {
+            "registered_ms": 1796134256791,
+            "side": -1,
+            "target_ms": 1796140800000
+          },
+          "status": "OBSERVING",
+          "sum_signed_gross": 0.0
+        },
+        "reverse_360": {
+          "feature_ms": 1796112000000,
+          "missing": 0,
+          "n": 0,
+          "pending": {
+            "registered_ms": 1796134256791,
+            "side": 1,
+            "target_ms": 1796140800000
+          },
+          "status": "OBSERVING",
+          "sum_signed_gross": 0.0
+        },
+        "reverse_540": {
+          "missing": 0,
+          "n": 0,
+          "pending": null,
+          "status": "WAITING_WARMUP",
+          "sum_signed_gross": 0.0
+        },
+        "reverse_90": {
+          "feature_ms": 1796112000000,
+          "missing": 0,
+          "n": 0,
+          "pending": {
+            "registered_ms": 1796134256791,
+            "side": 1,
+            "target_ms": 1796140800000
+          },
+          "status": "OBSERVING",
+          "sum_signed_gross": 0.0
+        }
+      }
+    },
+    "ETH/USDT": {
+      "bars": 4191,
+      "last_checked": 1796134256791,
+      "rules": {
+        "mean_1080": {
+          "missing": 0,
+          "n": 0,
+          "pending": null,
+          "status": "WAITING_WARMUP",
+          "sum_signed_gross": 0.0
+        },
+        "mean_1200": {
+          "missing": 0,
+          "n": 0,
+          "pending": null,
+          "status": "WAITING_WARMUP",
+          "sum_signed_gross": 0.0
+        },
+        "mean_180": {
+          "feature_ms": 1796112000000,
+          "missing": 0,
+          "n": 0,
+          "pending": {
+            "registered_ms": 1796134256791,
+            "side": -1,
+            "target_ms": 1796140800000
+          },
+          "status": "OBSERVING",
+          "sum_signed_gross": 0.0
+        },
+        "mean_30": {
+          "feature_ms": 1796112000000,
+          "missing": 0,
+          "n": 0,
+          "pending": {
+            "registered_ms": 1796134256791,
+            "side": 1,
+            "target_ms": 1796140800000
+          },
+          "status": "OBSERVING",
+          "sum_signed_gross": 0.0
+        },
+        "mean_360": {
+          "feature_ms": 1796112000000,
+          "missing": 0,
+          "n": 0,
+          "pending": {
+            "registered_ms": 1796134256791,
+            "side": -1,
+            "target_ms": 1796140800000
+          },
+          "status": "OBSERVING",
+          "sum_signed_gross": 0.0
+        },
+        "mean_540": {
+          "missing": 0,
+          "n": 0,
+          "pending": null,
+          "status": "WAITING_WARMUP",
+          "sum_signed_gross": 0.0
+        },
+        "mean_90": {
+          "feature_ms": 1796112000000,
+          "missing": 0,
+          "n": 0,
+          "pending": {
+            "registered_ms": 1796134256791,
+            "side": -1,
+            "target_ms": 1796140800000
+          },
+          "status": "OBSERVING",
+          "sum_signed_gross": 0.0
+        },
+        "momentum_1080": {
+          "missing": 0,
+          "n": 0,
+          "pending": null,
+          "status": "WAITING_WARMUP",
+          "sum_signed_gross": 0.0
+        },
+        "momentum_1200": {
+          "missing": 0,
+          "n": 0,
+          "pending": null,
+          "status": "WAITING_WARMUP",
+          "sum_signed_gross": 0.0
+        },
+        "momentum_180": {
+          "feature_ms": 1796112000000,
+          "missing": 0,
+          "n": 0,
+          "pending": {
+            "registered_ms": 1796134256791,
+            "side": -1,
+            "target_ms": 1796140800000
+          },
+          "status": "OBSERVING",
+          "sum_signed_gross": 0.0
+        },
+        "momentum_30": {
+          "feature_ms": 1796112000000,
+          "missing": 0,
+          "n": 0,
+          "pending": {
+            "registered_ms": 1796134256791,
+            "side": 1,
+            "target_ms": 1796140800000
+          },
+          "status": "OBSERVING",
+          "sum_signed_gross": 0.0
+        },
+        "momentum_360": {
+          "feature_ms": 1796112000000,
+          "missing": 0,
+          "n": 0,
+          "pending": {
+            "registered_ms": 1796134256791,
+            "side": -1,
+            "target_ms": 1796140800000
+          },
+          "status": "OBSERVING",
+          "sum_signed_gross": 0.0
+        },
+        "momentum_540": {
+          "missing": 0,
+          "n": 0,
+          "pending": null,
+          "status": "WAITING_WARMUP",
+          "sum_signed_gross": 0.0
+        },
+        "momentum_90": {
+          "feature_ms": 1796112000000,
+          "missing": 0,
+          "n": 0,
+          "pending": {
+            "registered_ms": 1796134256791,
+            "side": -1,
+            "target_ms": 1796140800000
+          },
+          "status": "OBSERVING",
+          "sum_signed_gross": 0.0
+        },
+        "reverse_1080": {
+          "missing": 0,
+          "n": 0,
+          "pending": null,
+          "status": "WAITING_WARMUP",
+          "sum_signed_gross": 0.0
+        },
+        "reverse_1200": {
+          "missing": 0,
+          "n": 0,
+          "pending": null,
+          "status": "WAITING_WARMUP",
+          "sum_signed_gross": 0.0
+        },
+        "reverse_180": {
+          "feature_ms": 1796112000000,
+          "missing": 0,
+          "n": 0,
+          "pending": {
+            "registered_ms": 1796134256791,
+            "side": 1,
+            "target_ms": 1796140800000
+          },
+          "status": "OBSERVING",
+          "sum_signed_gross": 0.0
+        },
+        "reverse_30": {
+          "feature_ms": 1796112000000,
+          "missing": 0,
+          "n": 0,
+          "pending": {
+            "registered_ms": 1796134256791,
+            "side": -1,
+            "target_ms": 1796140800000
+          },
+          "status": "OBSERVING",
+          "sum_signed_gross": 0.0
+        },
+        "reverse_360": {
+          "feature_ms": 1796112000000,
+          "missing": 0,
+          "n": 0,
+          "pending": {
+            "registered_ms": 1796134256791,
+            "side": 1,
+            "target_ms": 1796140800000
+          },
+          "status": "OBSERVING",
+          "sum_signed_gross": 0.0
+        },
+        "reverse_540": {
+          "missing": 0,
+          "n": 0,
+          "pending": null,
+          "status": "WAITING_WARMUP",
+          "sum_signed_gross": 0.0
+        },
+        "reverse_90": {
+          "feature_ms": 1796112000000,
+          "missing": 0,
+          "n": 0,
+          "pending": {
+            "registered_ms": 1796134256791,
+            "side": 1,
+            "target_ms": 1796140800000
+          },
+          "status": "OBSERVING",
+          "sum_signed_gross": 0.0
+        }
+      }
+    },
+    "SOL/USDT": {
+      "bars": 4191,
+      "last_checked": 1796134256791,
+      "rules": {
+        "mean_1080": {
+          "missing": 0,
+          "n": 0,
+          "pending": null,
+          "status": "WAITING_WARMUP",
+          "sum_signed_gross": 0.0
+        },
+        "mean_1200": {
+          "missing": 0,
+          "n": 0,
+          "pending": null,
+          "status": "WAITING_WARMUP",
+          "sum_signed_gross": 0.0
+        },
+        "mean_180": {
+          "feature_ms": 1796112000000,
+          "missing": 0,
+          "n": 0,
+          "pending": {
+            "registered_ms": 1796134256791,
+            "side": -1,
+            "target_ms": 1796140800000
+          },
+          "status": "OBSERVING",
+          "sum_signed_gross": 0.0
+        },
+        "mean_30": {
+          "feature_ms": 1796112000000,
+          "missing": 0,
+          "n": 0,
+          "pending": {
+            "registered_ms": 1796134256791,
+            "side": 1,
+            "target_ms": 1796140800000
+          },
+          "status": "OBSERVING",
+          "sum_signed_gross": 0.0
+        },
+        "mean_360": {
+          "feature_ms": 1796112000000,
+          "missing": 0,
+          "n": 0,
+          "pending": {
+            "registered_ms": 1796134256791,
+            "side": -1,
+            "target_ms": 1796140800000
+          },
+          "status": "OBSERVING",
+          "sum_signed_gross": 0.0
+        },
+        "mean_540": {
+          "missing": 0,
+          "n": 0,
+          "pending": null,
+          "status": "WAITING_WARMUP",
+          "sum_signed_gross": 0.0
+        },
+        "mean_90": {
+          "feature_ms": 1796112000000,
+          "missing": 0,
+          "n": 0,
+          "pending": {
+            "registered_ms": 1796134256791,
+            "side": 1,
+            "target_ms": 1796140800000
+          },
+          "status": "OBSERVING",
+          "sum_signed_gross": 0.0
+        },
+        "momentum_1080": {
+          "missing": 0,
+          "n": 0,
+          "pending": null,
+          "status": "WAITING_WARMUP",
+          "sum_signed_gross": 0.0
+        },
+        "momentum_1200": {
+          "missing": 0,
+          "n": 0,
+          "pending": null,
+          "status": "WAITING_WARMUP",
+          "sum_signed_gross": 0.0
+        },
+        "momentum_180": {
+          "feature_ms": 1796112000000,
+          "missing": 0,
+          "n": 0,
+          "pending": {
+            "registered_ms": 1796134256791,
+            "side": -1,
+            "target_ms": 1796140800000
+          },
+          "status": "OBSERVING",
+          "sum_signed_gross": 0.0
+        },
+        "momentum_30": {
+          "feature_ms": 1796112000000,
+          "missing": 0,
+          "n": 0,
+          "pending": {
+            "registered_ms": 1796134256791,
+            "side": 1,
+            "target_ms": 1796140800000
+          },
+          "status": "OBSERVING",
+          "sum_signed_gross": 0.0
+        },
+        "momentum_360": {
+          "feature_ms": 1796112000000,
+          "missing": 0,
+          "n": 0,
+          "pending": {
+            "registered_ms": 1796134256791,
+            "side": -1,
+            "target_ms": 1796140800000
+          },
+          "status": "OBSERVING",
+          "sum_signed_gross": 0.0
+        },
+        "momentum_540": {
+          "missing": 0,
+          "n": 0,
+          "pending": null,
+          "status": "WAITING_WARMUP",
+          "sum_signed_gross": 0.0
+        },
+        "momentum_90": {
+          "feature_ms": 1796112000000,
+          "missing": 0,
+          "n": 0,
+          "pending": {
+            "registered_ms": 1796134256791,
+            "side": 1,
+            "target_ms": 1796140800000
+          },
+          "status": "OBSERVING",
+          "sum_signed_gross": 0.0
+        },
+        "reverse_1080": {
+          "missing": 0,
+          "n": 0,
+          "pending": null,
+          "status": "WAITING_WARMUP",
+          "sum_signed_gross": 0.0
+        },
+        "reverse_1200": {
+          "missing": 0,
+          "n": 0,
+          "pending": null,
+          "status": "WAITING_WARMUP",
+          "sum_signed_gross": 0.0
+        },
+        "reverse_180": {
+          "feature_ms": 1796112000000,
+          "missing": 0,
+          "n": 0,
+          "pending": {
+            "registered_ms": 1796134256791,
+            "side": 1,
+            "target_ms": 1796140800000
+          },
+          "status": "OBSERVING",
+          "sum_signed_gross": 0.0
+        },
+        "reverse_30": {
+          "feature_ms": 1796112000000,
+          "missing": 0,
+          "n": 0,
+          "pending": {
+            "registered_ms": 1796134256791,
+            "side": -1,
+            "target_ms": 1796140800000
+          },
+          "status": "OBSERVING",
+          "sum_signed_gross": 0.0
+        },
+        "reverse_360": {
+          "feature_ms": 1796112000000,
+          "missing": 0,
+          "n": 0,
+          "pending": {
+            "registered_ms": 1796134256791,
+            "side": 1,
+            "target_ms": 1796140800000
+          },
+          "status": "OBSERVING",
+          "sum_signed_gross": 0.0
+        },
+        "reverse_540": {
+          "missing": 0,
+          "n": 0,
+          "pending": null,
+          "status": "WAITING_WARMUP",
+          "sum_signed_gross": 0.0
+        },
+        "reverse_90": {
+          "feature_ms": 1796112000000,
+          "missing": 0,
+          "n": 0,
+          "pending": {
+            "registered_ms": 1796134256791,
+            "side": -1,
+            "target_ms": 1796140800000
+          },
+          "status": "OBSERVING",
+          "sum_signed_gross": 0.0
+        }
+      }
+    }
+  },
   "last_candle_ms": 1796112000000,
   "outages": [
     {
