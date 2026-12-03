@@ -189,6 +189,17 @@ def snapshot(now_ms, research_state=None):
                 except ImportError:
                     from .independent_marks import observe
                 observe(research_state,sym,df,now_ms)
+                # Reuse the already loaded native frame; no new API requests.
+                # This lane's error cannot change the existing orders or marks.
+                try:
+                    try:
+                        from costed_factors import observe as factor_observe
+                    except ImportError:
+                        from .costed_factors import observe as factor_observe
+                    factor_observe(research_state,sym,df,now_ms)
+                    research_state.get("costed_factor_errors",{}).pop(sym,None)
+                except Exception as exc:
+                    research_state.setdefault("costed_factor_errors",{})[sym]=type(exc).__name__
             if len(df)<1201:continue
             df=_repair_missing_candles(ex,sym,df)
             if not np.isfinite(df[["o","h","l","c","v"]].to_numpy(float)).all() or (df.c<=0).any():
@@ -378,6 +389,8 @@ def run(mode,state_path,out,now=None,snapshot_fn=snapshot):
                                if state["ticks"] else None),
              "research_shadows":research_shadow_summary(state),
              "independent_marks":state.get("independent_marks",{}),
+             "costed_bitget_factors_v1":state.get("costed_bitget_factors_v1",{}),
+             "costed_factor_errors":state.get("costed_factor_errors",{}),
              "observations":len(state["ticks"]),"trades":len(state["trades"]),
              "outages":len(state["outages"]),"finalized":state["finalized"],
              "healthy":bool(state["ticks"]) and state["ticks"][-1]["observed_ms"]==now and lag_bars==0 and not new_gaps,

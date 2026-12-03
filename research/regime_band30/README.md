@@ -39,3 +39,15 @@ Existing GitHub cron: 05/25/45 each hour; GitHub external repository dispatch
 (and H054 workflow completion) can also trigger checks. Closed candles are
 deduplicated by `tick()`. The independent external scheduler is configured
 outside this repository; no secret is included here.
+
+### Maliyetli teknik ve sayısal araştırma
+
+Aynı Bitget kapanmış 4s mumlarıyla iki pencere (30/90) ve beş yöntem ayrı ölçülür:
+ham momentum kontrolü, eşikli yüzdesel momentum, fiyat z-skoru, VWAP fiyat
+referansı ve hacim z-skoruyla teyitli momentum. VWAP gerçek yatırımcı maliyet
+tabanı değildir. Yeni yöntemler yalnız ileri tarihteki kesin mumun açılış-kapanış
+fiyatını işaretler; işlem gerçekleşmesi veya PAPER/LIVE kabulü sayılmaz.
+Her yönlü işarete iki uçta da maliyet uygulanır (15 ve 30 baz puan/yan).
+Veri yoksa giriş fiyatı uydurulmaz ve hedef değiştirilmez. Mevcut portföy
+kuralları ve bağımsız sinyal defteri değişmez; aynı fiyat yüklemesi, varlık
+başına en çok 10 küçük hücre ve tek bekleyen hedef/hücre kullanılır.
