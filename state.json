@@ -26,12 +26,622 @@
       "last_missed_candle_ms": 1795046400000
     }
   ],
+  "costed_bitget_factors_v1": {
+    "BNB/USDT": {
+      "momentum_control_30": {
+        "cost_15bps_per_side": 0.0,
+        "cost_30bps_per_side": 0.0,
+        "directional": 0,
+        "feature_ms": 1796270400000,
+        "gross": 0.0,
+        "marks": 0,
+        "missing": 0,
+        "pending": {
+          "registered_ms": 1796298657540,
+          "side": -1,
+          "target_ms": 1796299200000
+        },
+        "status": "WAITING_EXACT_TARGET"
+      },
+      "momentum_control_90": {
+        "cost_15bps_per_side": 0.0,
+        "cost_30bps_per_side": 0.0,
+        "directional": 0,
+        "feature_ms": 1796270400000,
+        "gross": 0.0,
+        "marks": 0,
+        "missing": 0,
+        "pending": {
+          "registered_ms": 1796298657540,
+          "side": -1,
+          "target_ms": 1796299200000
+        },
+        "status": "WAITING_EXACT_TARGET"
+      },
+      "momentum_volume_z_30": {
+        "cost_15bps_per_side": 0.0,
+        "cost_30bps_per_side": 0.0,
+        "directional": 0,
+        "feature_ms": 1796270400000,
+        "gross": 0.0,
+        "marks": 0,
+        "missing": 0,
+        "pending": {
+          "registered_ms": 1796298657540,
+          "side": -1,
+          "target_ms": 1796299200000
+        },
+        "status": "WAITING_EXACT_TARGET"
+      },
+      "momentum_volume_z_90": {
+        "cost_15bps_per_side": 0.0,
+        "cost_30bps_per_side": 0.0,
+        "directional": 0,
+        "feature_ms": 1796270400000,
+        "gross": 0.0,
+        "marks": 0,
+        "missing": 0,
+        "pending": {
+          "registered_ms": 1796298657540,
+          "side": -1,
+          "target_ms": 1796299200000
+        },
+        "status": "WAITING_EXACT_TARGET"
+      },
+      "pct_threshold_30": {
+        "cost_15bps_per_side": 0.0,
+        "cost_30bps_per_side": 0.0,
+        "directional": 0,
+        "feature_ms": 1796270400000,
+        "gross": 0.0,
+        "marks": 0,
+        "missing": 0,
+        "pending": {
+          "registered_ms": 1796298657540,
+          "side": -1,
+          "target_ms": 1796299200000
+        },
+        "status": "WAITING_EXACT_TARGET"
+      },
+      "pct_threshold_90": {
+        "cost_15bps_per_side": 0.0,
+        "cost_30bps_per_side": 0.0,
+        "directional": 0,
+        "feature_ms": 1796270400000,
+        "gross": 0.0,
+        "marks": 0,
+        "missing": 0,
+        "pending": {
+          "registered_ms": 1796298657540,
+          "side": -1,
+          "target_ms": 1796299200000
+        },
+        "status": "WAITING_EXACT_TARGET"
+      },
+      "price_zscore_30": {
+        "cost_15bps_per_side": 0.0,
+        "cost_30bps_per_side": 0.0,
+        "directional": 0,
+        "feature_ms": 1796270400000,
+        "gross": 0.0,
+        "marks": 0,
+        "missing": 0,
+        "pending": {
+          "registered_ms": 1796298657540,
+          "side": -1,
+          "target_ms": 1796299200000
+        },
+        "status": "WAITING_EXACT_TARGET"
+      },
+      "price_zscore_90": {
+        "cost_15bps_per_side": 0.0,
+        "cost_30bps_per_side": 0.0,
+        "directional": 0,
+        "feature_ms": 1796270400000,
+        "gross": 0.0,
+        "marks": 0,
+        "missing": 0,
+        "pending": {
+          "registered_ms": 1796298657540,
+          "side": -1,
+          "target_ms": 1796299200000
+        },
+        "status": "WAITING_EXACT_TARGET"
+      },
+      "vwap_reference_30": {
+        "cost_15bps_per_side": 0.0,
+        "cost_30bps_per_side": 0.0,
+        "directional": 0,
+        "feature_ms": 1796270400000,
+        "gross": 0.0,
+        "marks": 0,
+        "missing": 0,
+        "pending": {
+          "registered_ms": 1796298657540,
+          "side": -1,
+          "target_ms": 1796299200000
+        },
+        "status": "WAITING_EXACT_TARGET"
+      },
+      "vwap_reference_90": {
+        "cost_15bps_per_side": 0.0,
+        "cost_30bps_per_side": 0.0,
+        "directional": 0,
+        "feature_ms": 1796270400000,
+        "gross": 0.0,
+        "marks": 0,
+        "missing": 0,
+        "pending": {
+          "registered_ms": 1796298657540,
+          "side": -1,
+          "target_ms": 1796299200000
+        },
+        "status": "WAITING_EXACT_TARGET"
+      }
+    },
+    "BTC/USDT": {
+      "momentum_control_30": {
+        "cost_15bps_per_side": 0.0,
+        "cost_30bps_per_side": 0.0,
+        "directional": 0,
+        "feature_ms": 1796270400000,
+        "gross": 0.0,
+        "marks": 0,
+        "missing": 0,
+        "pending": {
+          "registered_ms": 1796298657540,
+          "side": -1,
+          "target_ms": 1796299200000
+        },
+        "status": "WAITING_EXACT_TARGET"
+      },
+      "momentum_control_90": {
+        "cost_15bps_per_side": 0.0,
+        "cost_30bps_per_side": 0.0,
+        "directional": 0,
+        "feature_ms": 1796270400000,
+        "gross": 0.0,
+        "marks": 0,
+        "missing": 0,
+        "pending": {
+          "registered_ms": 1796298657540,
+          "side": -1,
+          "target_ms": 1796299200000
+        },
+        "status": "WAITING_EXACT_TARGET"
+      },
+      "momentum_volume_z_30": {
+        "cost_15bps_per_side": 0.0,
+        "cost_30bps_per_side": 0.0,
+        "directional": 0,
+        "feature_ms": 1796270400000,
+        "gross": 0.0,
+        "marks": 0,
+        "missing": 0,
+        "pending": {
+          "registered_ms": 1796298657540,
+          "side": -1,
+          "target_ms": 1796299200000
+        },
+        "status": "WAITING_EXACT_TARGET"
+      },
+      "momentum_volume_z_90": {
+        "cost_15bps_per_side": 0.0,
+        "cost_30bps_per_side": 0.0,
+        "directional": 0,
+        "feature_ms": 1796270400000,
+        "gross": 0.0,
+        "marks": 0,
+        "missing": 0,
+        "pending": {
+          "registered_ms": 1796298657540,
+          "side": -1,
+          "target_ms": 1796299200000
+        },
+        "status": "WAITING_EXACT_TARGET"
+      },
+      "pct_threshold_30": {
+        "cost_15bps_per_side": 0.0,
+        "cost_30bps_per_side": 0.0,
+        "directional": 0,
+        "feature_ms": 1796270400000,
+        "gross": 0.0,
+        "marks": 0,
+        "missing": 0,
+        "pending": {
+          "registered_ms": 1796298657540,
+          "side": -1,
+          "target_ms": 1796299200000
+        },
+        "status": "WAITING_EXACT_TARGET"
+      },
+      "pct_threshold_90": {
+        "cost_15bps_per_side": 0.0,
+        "cost_30bps_per_side": 0.0,
+        "directional": 0,
+        "feature_ms": 1796270400000,
+        "gross": 0.0,
+        "marks": 0,
+        "missing": 0,
+        "pending": {
+          "registered_ms": 1796298657540,
+          "side": -1,
+          "target_ms": 1796299200000
+        },
+        "status": "WAITING_EXACT_TARGET"
+      },
+      "price_zscore_30": {
+        "cost_15bps_per_side": 0.0,
+        "cost_30bps_per_side": 0.0,
+        "directional": 0,
+        "feature_ms": 1796270400000,
+        "gross": 0.0,
+        "marks": 0,
+        "missing": 0,
+        "pending": {
+          "registered_ms": 1796298657540,
+          "side": -1,
+          "target_ms": 1796299200000
+        },
+        "status": "WAITING_EXACT_TARGET"
+      },
+      "price_zscore_90": {
+        "cost_15bps_per_side": 0.0,
+        "cost_30bps_per_side": 0.0,
+        "directional": 0,
+        "feature_ms": 1796270400000,
+        "gross": 0.0,
+        "marks": 0,
+        "missing": 0,
+        "pending": {
+          "registered_ms": 1796298657540,
+          "side": -1,
+          "target_ms": 1796299200000
+        },
+        "status": "WAITING_EXACT_TARGET"
+      },
+      "vwap_reference_30": {
+        "cost_15bps_per_side": 0.0,
+        "cost_30bps_per_side": 0.0,
+        "directional": 0,
+        "feature_ms": 1796270400000,
+        "gross": 0.0,
+        "marks": 0,
+        "missing": 0,
+        "pending": {
+          "registered_ms": 1796298657540,
+          "side": -1,
+          "target_ms": 1796299200000
+        },
+        "status": "WAITING_EXACT_TARGET"
+      },
+      "vwap_reference_90": {
+        "cost_15bps_per_side": 0.0,
+        "cost_30bps_per_side": 0.0,
+        "directional": 0,
+        "feature_ms": 1796270400000,
+        "gross": 0.0,
+        "marks": 0,
+        "missing": 0,
+        "pending": {
+          "registered_ms": 1796298657540,
+          "side": -1,
+          "target_ms": 1796299200000
+        },
+        "status": "WAITING_EXACT_TARGET"
+      }
+    },
+    "ETH/USDT": {
+      "momentum_control_30": {
+        "cost_15bps_per_side": 0.0,
+        "cost_30bps_per_side": 0.0,
+        "directional": 0,
+        "feature_ms": 1796270400000,
+        "gross": 0.0,
+        "marks": 0,
+        "missing": 0,
+        "pending": {
+          "registered_ms": 1796298657540,
+          "side": -1,
+          "target_ms": 1796299200000
+        },
+        "status": "WAITING_EXACT_TARGET"
+      },
+      "momentum_control_90": {
+        "cost_15bps_per_side": 0.0,
+        "cost_30bps_per_side": 0.0,
+        "directional": 0,
+        "feature_ms": 1796270400000,
+        "gross": 0.0,
+        "marks": 0,
+        "missing": 0,
+        "pending": {
+          "registered_ms": 1796298657540,
+          "side": -1,
+          "target_ms": 1796299200000
+        },
+        "status": "WAITING_EXACT_TARGET"
+      },
+      "momentum_volume_z_30": {
+        "cost_15bps_per_side": 0.0,
+        "cost_30bps_per_side": 0.0,
+        "directional": 0,
+        "feature_ms": 1796270400000,
+        "gross": 0.0,
+        "marks": 0,
+        "missing": 0,
+        "pending": {
+          "registered_ms": 1796298657540,
+          "side": -1,
+          "target_ms": 1796299200000
+        },
+        "status": "WAITING_EXACT_TARGET"
+      },
+      "momentum_volume_z_90": {
+        "cost_15bps_per_side": 0.0,
+        "cost_30bps_per_side": 0.0,
+        "directional": 0,
+        "feature_ms": 1796270400000,
+        "gross": 0.0,
+        "marks": 0,
+        "missing": 0,
+        "pending": {
+          "registered_ms": 1796298657540,
+          "side": -1,
+          "target_ms": 1796299200000
+        },
+        "status": "WAITING_EXACT_TARGET"
+      },
+      "pct_threshold_30": {
+        "cost_15bps_per_side": 0.0,
+        "cost_30bps_per_side": 0.0,
+        "directional": 0,
+        "feature_ms": 1796270400000,
+        "gross": 0.0,
+        "marks": 0,
+        "missing": 0,
+        "pending": {
+          "registered_ms": 1796298657540,
+          "side": -1,
+          "target_ms": 1796299200000
+        },
+        "status": "WAITING_EXACT_TARGET"
+      },
+      "pct_threshold_90": {
+        "cost_15bps_per_side": 0.0,
+        "cost_30bps_per_side": 0.0,
+        "directional": 0,
+        "feature_ms": 1796270400000,
+        "gross": 0.0,
+        "marks": 0,
+        "missing": 0,
+        "pending": {
+          "registered_ms": 1796298657540,
+          "side": -1,
+          "target_ms": 1796299200000
+        },
+        "status": "WAITING_EXACT_TARGET"
+      },
+      "price_zscore_30": {
+        "cost_15bps_per_side": 0.0,
+        "cost_30bps_per_side": 0.0,
+        "directional": 0,
+        "feature_ms": 1796270400000,
+        "gross": 0.0,
+        "marks": 0,
+        "missing": 0,
+        "pending": {
+          "registered_ms": 1796298657540,
+          "side": -1,
+          "target_ms": 1796299200000
+        },
+        "status": "WAITING_EXACT_TARGET"
+      },
+      "price_zscore_90": {
+        "cost_15bps_per_side": 0.0,
+        "cost_30bps_per_side": 0.0,
+        "directional": 0,
+        "feature_ms": 1796270400000,
+        "gross": 0.0,
+        "marks": 0,
+        "missing": 0,
+        "pending": {
+          "registered_ms": 1796298657540,
+          "side": -1,
+          "target_ms": 1796299200000
+        },
+        "status": "WAITING_EXACT_TARGET"
+      },
+      "vwap_reference_30": {
+        "cost_15bps_per_side": 0.0,
+        "cost_30bps_per_side": 0.0,
+        "directional": 0,
+        "feature_ms": 1796270400000,
+        "gross": 0.0,
+        "marks": 0,
+        "missing": 0,
+        "pending": {
+          "registered_ms": 1796298657540,
+          "side": -1,
+          "target_ms": 1796299200000
+        },
+        "status": "WAITING_EXACT_TARGET"
+      },
+      "vwap_reference_90": {
+        "cost_15bps_per_side": 0.0,
+        "cost_30bps_per_side": 0.0,
+        "directional": 0,
+        "feature_ms": 1796270400000,
+        "gross": 0.0,
+        "marks": 0,
+        "missing": 0,
+        "pending": {
+          "registered_ms": 1796298657540,
+          "side": -1,
+          "target_ms": 1796299200000
+        },
+        "status": "WAITING_EXACT_TARGET"
+      }
+    },
+    "SOL/USDT": {
+      "momentum_control_30": {
+        "cost_15bps_per_side": 0.0,
+        "cost_30bps_per_side": 0.0,
+        "directional": 0,
+        "feature_ms": 1796270400000,
+        "gross": 0.0,
+        "marks": 0,
+        "missing": 0,
+        "pending": {
+          "registered_ms": 1796298657540,
+          "side": -1,
+          "target_ms": 1796299200000
+        },
+        "status": "WAITING_EXACT_TARGET"
+      },
+      "momentum_control_90": {
+        "cost_15bps_per_side": 0.0,
+        "cost_30bps_per_side": 0.0,
+        "directional": 0,
+        "feature_ms": 1796270400000,
+        "gross": 0.0,
+        "marks": 0,
+        "missing": 0,
+        "pending": {
+          "registered_ms": 1796298657540,
+          "side": -1,
+          "target_ms": 1796299200000
+        },
+        "status": "WAITING_EXACT_TARGET"
+      },
+      "momentum_volume_z_30": {
+        "cost_15bps_per_side": 0.0,
+        "cost_30bps_per_side": 0.0,
+        "directional": 0,
+        "feature_ms": 1796270400000,
+        "gross": 0.0,
+        "marks": 0,
+        "missing": 0,
+        "pending": {
+          "registered_ms": 1796298657540,
+          "side": -1,
+          "target_ms": 1796299200000
+        },
+        "status": "WAITING_EXACT_TARGET"
+      },
+      "momentum_volume_z_90": {
+        "cost_15bps_per_side": 0.0,
+        "cost_30bps_per_side": 0.0,
+        "directional": 0,
+        "feature_ms": 1796270400000,
+        "gross": 0.0,
+        "marks": 0,
+        "missing": 0,
+        "pending": {
+          "registered_ms": 1796298657540,
+          "side": -1,
+          "target_ms": 1796299200000
+        },
+        "status": "WAITING_EXACT_TARGET"
+      },
+      "pct_threshold_30": {
+        "cost_15bps_per_side": 0.0,
+        "cost_30bps_per_side": 0.0,
+        "directional": 0,
+        "feature_ms": 1796270400000,
+        "gross": 0.0,
+        "marks": 0,
+        "missing": 0,
+        "pending": {
+          "registered_ms": 1796298657540,
+          "side": -1,
+          "target_ms": 1796299200000
+        },
+        "status": "WAITING_EXACT_TARGET"
+      },
+      "pct_threshold_90": {
+        "cost_15bps_per_side": 0.0,
+        "cost_30bps_per_side": 0.0,
+        "directional": 0,
+        "feature_ms": 1796270400000,
+        "gross": 0.0,
+        "marks": 0,
+        "missing": 0,
+        "pending": {
+          "registered_ms": 1796298657540,
+          "side": -1,
+          "target_ms": 1796299200000
+        },
+        "status": "WAITING_EXACT_TARGET"
+      },
+      "price_zscore_30": {
+        "cost_15bps_per_side": 0.0,
+        "cost_30bps_per_side": 0.0,
+        "directional": 0,
+        "feature_ms": 1796270400000,
+        "gross": 0.0,
+        "marks": 0,
+        "missing": 0,
+        "pending": {
+          "registered_ms": 1796298657540,
+          "side": -1,
+          "target_ms": 1796299200000
+        },
+        "status": "WAITING_EXACT_TARGET"
+      },
+      "price_zscore_90": {
+        "cost_15bps_per_side": 0.0,
+        "cost_30bps_per_side": 0.0,
+        "directional": 0,
+        "feature_ms": 1796270400000,
+        "gross": 0.0,
+        "marks": 0,
+        "missing": 0,
+        "pending": {
+          "registered_ms": 1796298657540,
+          "side": -1,
+          "target_ms": 1796299200000
+        },
+        "status": "WAITING_EXACT_TARGET"
+      },
+      "vwap_reference_30": {
+        "cost_15bps_per_side": 0.0,
+        "cost_30bps_per_side": 0.0,
+        "directional": 0,
+        "feature_ms": 1796270400000,
+        "gross": 0.0,
+        "marks": 0,
+        "missing": 0,
+        "pending": {
+          "registered_ms": 1796298657540,
+          "side": -1,
+          "target_ms": 1796299200000
+        },
+        "status": "WAITING_EXACT_TARGET"
+      },
+      "vwap_reference_90": {
+        "cost_15bps_per_side": 0.0,
+        "cost_30bps_per_side": 0.0,
+        "directional": 0,
+        "feature_ms": 1796270400000,
+        "gross": 0.0,
+        "marks": 0,
+        "missing": 0,
+        "pending": {
+          "registered_ms": 1796298657540,
+          "side": -1,
+          "target_ms": 1796299200000
+        },
+        "status": "WAITING_EXACT_TARGET"
+      }
+    }
+  },
   "end_ms": 1802547247202,
   "finalized": false,
   "independent_marks": {
     "BNB/USDT": {
       "bars": 4201,
-      "last_checked": 1796297471348,
+      "last_checked": 1796298657540,
       "rules": {
         "mean_1080": {
           "missing": 0,
@@ -232,7 +842,7 @@
     },
     "BTC/USDT": {
       "bars": 4201,
-      "last_checked": 1796297471348,
+      "last_checked": 1796298657540,
       "rules": {
         "mean_1080": {
           "missing": 0,
@@ -433,7 +1043,7 @@
     },
     "ETH/USDT": {
       "bars": 4201,
-      "last_checked": 1796297471348,
+      "last_checked": 1796298657540,
       "rules": {
         "mean_1080": {
           "missing": 0,
@@ -634,7 +1244,7 @@
     },
     "SOL/USDT": {
       "bars": 4201,
-      "last_checked": 1796297471348,
+      "last_checked": 1796298657540,
       "rules": {
         "mean_1080": {
           "missing": 0,
