@@ -1,0 +1,61 @@
+name: Native Bitget challenger research (NO ORDERS)
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '12 0,4,8,12,16,20 * * *'
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/native_bitget_challenger.yml'
+      - 'research/regime_band30/native_challenger.py'
+  pull_request:
+    paths:
+      - '.github/workflows/native_bitget_challenger.yml'
+      - 'research/regime_band30/native_challenger.py'
+      - 'research/regime_band30/test_native_challenger.py'
+permissions:
+  contents: write
+concurrency:
+  group: native-bitget-challenger
+  cancel-in-progress: false
+jobs:
+  research:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -r requirements.txt
+      - run: python -m unittest discover -s research/regime_band30 -p test_native_challenger.py -v
+      - name: Restore independent rank state
+        if: github.event_name != 'pull_request'
+        run: |
+          set -euo pipefail
+          ROOT="$RUNNER_TEMP/native-bitget-state"
+          B=research/native-bitget-challenger
+          if git ls-remote --exit-code origin "refs/heads/$B" >/dev/null 2>&1; then
+            git fetch --depth=1 origin "refs/heads/$B"
+            git worktree add --detach "$ROOT" FETCH_HEAD
+          else
+            git worktree add --detach "$ROOT" HEAD
+          fi
+          echo "STATE_ROOT=$ROOT" >> "$GITHUB_ENV"
+      - name: Advance actual Bitget marks only
+        if: github.event_name != 'pull_request'
+        run: |
+          python -m research.regime_band30.native_challenger --state "$STATE_ROOT/native-challenger/state.json" --out "$STATE_ROOT/native-challenger/latest.json" >> "$GITHUB_STEP_SUMMARY"
+      - name: Checkpoint compact state only
+        if: github.event_name != 'pull_request'
+        run: |
+          set -euo pipefail
+          git -C "$STATE_ROOT" config user.name github-actions[bot]
+          git -C "$STATE_ROOT" config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git -C "$STATE_ROOT" add native-challenger/
+          if ! git -C "$STATE_ROOT" diff --cached --quiet; then
+            git -C "$STATE_ROOT" commit -m 'research: advance independent Bitget ranks [skip ci]'
+            git -C "$STATE_ROOT" push origin HEAD:refs/heads/research/native-bitget-challenger
+          fi

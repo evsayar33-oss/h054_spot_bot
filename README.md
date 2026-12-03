@@ -48,3 +48,11 @@ Bu, quant_lab'de ileri testte (walk-forward) **en kârlı** kabul edilen seçene
 
 - Regime Band-30 PAPER özetindeki `independent_marks`: 4h, varlık başına momentum/ters momentum/ortalama karşılaştırması. 30/90/180/360/540/1080/1200 bar ayarları ayrı; yeterli olmayanlar `WAITING_WARMUP`. Sonraki gerçek 4h mumunun açılış/kapanış işareti kaydedilir. Bu, alım-satım PnL veya LIVE onayı değildir.
 - Orijinal 1200 bar, eşzamanlı fiyat, spread ve portföy güvenlik kontrolü değiştirilmedi. Kısa geçmişli varlık tüm portföy için uygun olmadığında diğer uygun gözlemler korunur.
+
+
+## Araştırma kapsamı — ortak Superlab kontrolü
+
+- [Native research Actions](../../actions/workflows/native_strategy_research.yml): `research_scope.json` teknik, temel/olay, hesaplama, yön, işlem, sentez, bağımsız doğrulama ve kapasite boyutlarını ayırır. `IMPLEMENTATION_PRESENT_NOT_TEST_PROOF` gerçek test sonucu değildir.
+- Yerel veri yalnız kendi repo iş akışında; tek gerçek kaynak, sınırlı iş paketleri, mevcut guardian arşivi. PAPER ve LIVE onayından bağımsız.
+- Bitget 4s: 3.360 tanımlı hesaplama/yön/çıkış hücresi/sembol; 16 rank/gerçek yeni mum. İleri gerçek mum referans işaretleri, normal ve stres maliyeti; ters/short teorik kontrol. Aktif MOM2 ve Band30 ağırlıkları değişmez.
+- [Native Bitget challenger](../../actions/workflows/native_bitget_challenger.yml): ayrı araştırma dalı `research/native-bitget-challenger`, `native-challenger/latest.json` ve kompakt rank durumu. Band30 PAPER bitse bile bağımsız veri toplama devam eder.

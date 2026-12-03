@@ -1,0 +1,163 @@
+"""Independent native 4h signal/exit experiments over genuine Bitget candles.
+
+No changes to real/PAPER weights and no simulated order fills. All returns
+are reference marks. Short and reverse scenarios are counterfactual controls,
+not spot short availability. Compact rolling rank cursor+one pending per rank.
+"""
+import math
+import hashlib
+from itertools import combinations
+from functools import reduce
+from operator import mul
+import pandas as pd
+import numpy as np
+try:
+    from .independent_marks import BAR, WINDOWS
+except ImportError:
+    from independent_marks import BAR, WINDOWS
+
+VERSION="bitget_native_challenger_v1"
+FACTORS=("pct","zscore","mean_reference","vwap_reference","volume_confirm")
+GROUPS=tuple((f,) for f in FACTORS)+tuple(combinations(FACTORS,2))
+THRESHOLDS=(.5,1.0)
+SIDES=("both","reverse","long","short_reference")
+EXITS=("hold1","hold3","hold6","stop_target3")
+AXES=(WINDOWS,GROUPS,THRESHOLDS,SIDES,EXITS)
+COUNT=reduce(mul,map(len,AXES))
+SLOTS=16
+COST=(.003,.006)
+
+def unrank(rank):
+    if not 0<=rank<COUNT:raise ValueError("Invalid rank")
+    result=[]
+    for axis in reversed(AXES):
+        rank,i=divmod(rank,len(axis))
+        result.append(axis[i])
+    return tuple(reversed(result))
+
+def sign(x,cut=0):
+    return int(x>cut)-int(x< -cut)
+
+def clean(frame,now):
+    if frame.empty or frame.ts.duplicated().any():return frame.iloc[:0].set_index("ts")
+    g=frame.sort_values("ts").set_index("ts")[["o","h","l","c","v"]].apply(pd.to_numeric,errors="coerce")
+    valid=np.isfinite(g).all(axis=1)&(g[["o","h","l","c"]]>0).all(axis=1)&(g.v>=0)
+    valid&=(g.h>=g[["o","c","l"]].max(axis=1))&(g.l<=g[["o","c","h"]].min(axis=1))
+    return g.loc[valid&(g.index%BAR==0)&(g.index+BAR<=now)]
+
+def features(g,last,n,t):
+    idx=range(last-n*BAR,last+BAR,BAR)
+    if not all(i in g.index for i in idx):return {}
+    x=g.loc[list(idx)];p,c=x.iloc[:-1],x.iloc[-1];pct=float(c.c/p.c.iloc[0]-1)
+    out={"pct":sign(pct,.01*t),"mean_reference":sign(float(c.c/p.c.mean()-1),.005*t)}
+    sd=float(p.c.std(ddof=0))
+    if sd>0:out["zscore"]=sign(float((c.c-p.c.mean())/sd),t)
+    if p.v.sum()>0:
+        ref=float((((p.h+p.l+p.c)/3)*p.v).sum()/p.v.sum())
+        if ref>0:out["vwap_reference"]=sign(float(c.c/ref-1),.005*t)
+    vs=float(p.v.std(ddof=0))
+    if vs>0:out["volume_confirm"]=sign(pct,.01*t) if (float(c.v-p.v.mean())/vs)>=t else 0
+    return out
+
+def side_for(vals,group,policy):
+    if not all(f in vals for f in group):return None
+    side=vals[group[0]] if all(vals[g]==vals[group[0]] for g in group) else 0
+    if policy=="reverse":return -side
+    if policy=="long":return max(side,0)
+    if policy=="short_reference":return min(side,0)
+    return side
+
+def settle(g,pending,now):
+    entry=pending["target_ms"];side=pending["side"];exit_=pending["exit"]
+    bars={"hold1":1,"hold3":3,"hold6":6,"stop_target3":3}[exit_]
+    times=[entry+i*BAR for i in range(bars)]
+    if now<times[-1]+BAR:return None
+    if not all(t in g.index for t in times):
+        if g.empty or g.index[-1]<=times[-1]:return None
+        return {"missing":True}
+    rows=g.loc[times];op=float(rows.iloc[0].o);ref=float(rows.iloc[-1].c)
+    if side and exit_=="stop_target3":
+        # Conservative close-based exit after a 2% adverse or 4% favourable
+        # excursion, not a claim that the trigger price was executable.
+        for _,r in rows.iterrows():
+            adverse=side*(float(r.c)/op-1)
+            if adverse<=-.02 or adverse>=.04:
+                ref=float(r.c);break
+    gross=side*(ref/op-1)
+    return {"missing":False,"active":bool(side),"gross":gross,
+            "base":gross-COST[0]*abs(side),"stress":gross-COST[1]*abs(side)}
+
+def observe(state,symbol,frame,now):
+    book=state.setdefault(VERSION,{}).setdefault(symbol,{"next":0,"last_feature":None,"pending":{},"stats":{},"blocked_checks":0})
+    g=clean(frame,now)
+    for rank,pending in list(book["pending"].items()):
+        result=settle(g,pending,now)
+        # Missing exact endpoints cannot hold all future ranks forever.
+        end=pending["target_ms"]+6*BAR
+        if result is None and now>=end+2*BAR:result={"missing":True}
+        if result is None:continue
+        row=book["stats"].setdefault(rank,[0,0,0,0.,0.,0.])
+        if result["missing"]:row[2]+=1
+        else:
+            row[0]+=1;row[1]+=int(result["active"])
+            for i,k in enumerate(("gross","base","stress"),3):row[i]+=result[k]
+        del book["pending"][rank]
+    if g.empty:return
+    last=int(g.index[-1])
+    if not 0<=now-last-BAR<BAR or book["last_feature"]==last:return
+    cache={}
+    for _ in range(SLOTS):
+        pos=book["next"];book["next"]=(pos+1)%COUNT
+        rank=str((pos*137+int(hashlib.sha256(symbol.encode()).hexdigest()[:12],16))%COUNT)
+        if rank in book["pending"]:continue
+        n,group,threshold,policy,exit_=unrank(int(rank))
+        key=(n,threshold)
+        if key not in cache:cache[key]=features(g,last,n,threshold)
+        side=side_for(cache[key],group,policy)
+        if side is None:book["blocked_checks"]+=1;continue
+        book["pending"][rank]={"registered_ms":now,"target_ms":((now//BAR)+1)*BAR,"side":side,"exit":exit_,"feature_ms":last}
+    book["last_feature"]=last
+
+def summary(state):
+    return {"schema":VERSION,"catalog_size_per_symbol":COUNT,"no_orders":True,
+            "symbols":{sym:{"pending":len(b["pending"]),"rank_receipts":len(b["stats"]),
+                             "exact_marks":sum(r[0] for r in b["stats"].values()),
+                             "active_marks":sum(r[1] for r in b["stats"].values()),
+                             "missing_marks":sum(r[2] for r in b["stats"].values()),
+                             "blocked_checks":b["blocked_checks"]} for sym,b in state.get(VERSION,{}).items()},
+            "paper_approved":False,"live_allowed":False}
+
+def main():
+    import argparse,json,time
+    from pathlib import Path
+    import ccxt
+    try:
+        from .paper import SYMBOLS,_fetch_retry
+    except ImportError:
+        from paper import SYMBOLS,_fetch_retry
+    ap=argparse.ArgumentParser();ap.add_argument("--state",required=True,type=Path);ap.add_argument("--out",required=True,type=Path);a=ap.parse_args()
+    state=json.loads(a.state.read_text()) if a.state.exists() else {}
+    now=int(time.time()*1000);end=(now//BAR)*BAR;errors={}
+    ex=ccxt.bitget({"enableRateLimit":True,"timeout":20000})
+    for sym in SYMBOLS:
+        try:
+            # One original source, bounded window. Do not copy the whole history
+            # or import the incumbent simulated orders/positions.
+            rows=[];cursor=end-(max(WINDOWS)+16)*BAR
+            for _ in range(10):
+                batch=_fetch_retry(ex.fetch_ohlcv,sym,"4h",since=cursor,limit=200)
+                new=[r for r in batch if cursor<=int(r[0])<end]
+                if not new:break
+                rows.extend(new);cursor=int(new[-1][0])+BAR
+                if cursor>=end:break
+            frame=pd.DataFrame(rows,columns=["ts","o","h","l","c","v"])
+            observe(state,sym,frame,now)
+            if frame.empty or frame.ts.max()+BAR!=end:errors[sym]="WAITING_FRESH_CLOSED_CANDLE"
+        except Exception as exc:errors[sym]=type(exc).__name__
+    report=summary(state)|{"source_errors":errors,"observed_ms":now}
+    a.state.parent.mkdir(parents=True,exist_ok=True)
+    a.state.write_text(json.dumps(state,separators=(",",":"),allow_nan=False))
+    a.out.parent.mkdir(parents=True,exist_ok=True)
+    a.out.write_text(json.dumps(report,indent=2,allow_nan=False))
+    print(json.dumps(report))
+if __name__=="__main__":main()
