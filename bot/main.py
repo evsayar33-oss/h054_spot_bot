@@ -50,7 +50,7 @@ def run(offline: bool = False) -> dict:
     cfg = yaml.safe_load((ROOT / "config.yaml").read_text())
     sc = cfg["strategy"]
     coins = sc["assets"]
-    live = cfg["mode"] == "live" and os.environ.get("LIVE_TRADING", "").lower() == "true"
+    live = not offline and cfg["mode"] == "live" and os.environ.get("LIVE_TRADING", "").lower() == "true"
     now = datetime.now(timezone.utc)
 
     # 1) closed candles + prices
@@ -76,7 +76,7 @@ def run(offline: bool = False) -> dict:
         ex = None
     px = {c: float(s.iloc[-1]) for c, s in closes.items()}
     bar = str(max(s.index[-1] for s in closes.values()))
-    st = _read(STATE, {})
+    st = {} if offline else _read(STATE, {})
     if st.get("last_bar") == bar and not offline:
         print(f"[bot] bar {bar} already handled")
         return {"skipped": True}
@@ -102,7 +102,9 @@ def run(offline: bool = False) -> dict:
             telegram(f"⛔ h054 bot: bakiye {eq:.0f} USDT < {cfg['safety']['min_equity_usdt']} — işlem yok")
             return {"stopped": "low equity"}
     else:
-        pf = _read(PAPER, None) or paper.new(cfg["paper_capital"], coins)
+        pf = None if offline else _read(PAPER, None)
+        if not pf:
+            pf = paper.new(cfg["paper_capital"], coins)
         hours = 4.0 if st.get("last_bar") else 0.0
         paper.accrue_funding(pf, px, rates, hours)
         eq, cur = paper.equity(pf, px), paper.holdings(pf, px)
@@ -118,6 +120,8 @@ def run(offline: bool = False) -> dict:
     else:
         done = paper.execute(pf, od, px, cfg["costs"], tb["perp_margin"])
         eq = paper.equity(pf, px)
+        if offline:
+            return {"equity": eq, "orders": done, "targets": h054, "book": tb, "approved": ok}
         _write(PAPER, pf)
 
     # 7) log + notify

@@ -52,6 +52,26 @@ def test_paper():
     assert paper.equity(pf, px) > eq     # short earns positive funding
 
 
+def test_offline_never_touches_live_or_persisted_state():
+    from unittest.mock import patch
+    from bot import live, main
+
+    def forbidden(*args, **kwargs):
+        raise AssertionError("offline run attempted an external or persistent operation")
+
+    live_config = dict(cfg, mode="live")
+    with (patch.dict("os.environ", {"LIVE_TRADING": "true"}),
+          patch.object(main.yaml, "safe_load", return_value=live_config),
+          patch.object(live, "client", forbidden),
+          patch.object(main, "_read", forbidden),
+          patch.object(main, "_write", forbidden),
+          patch.object(main, "_append", forbidden),
+          patch.object(main, "telegram", forbidden)):
+        result = main.run(offline=True)
+    assert result["approved"]
+    assert result["orders"]
+
+
 def test_mom2_requires_two_of_three_positive_horizons():
     idx = pd.date_range("2020-01-01", periods=1600, freq="4h")
     v = np.full(len(idx), 100.0)
