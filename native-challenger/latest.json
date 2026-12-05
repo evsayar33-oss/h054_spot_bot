@@ -4,40 +4,40 @@
   "no_orders": true,
   "symbols": {
     "BTC/USDT": {
-      "pending": 16,
-      "rank_receipts": 4,
-      "exact_marks": 4,
-      "active_marks": 3,
+      "pending": 10,
+      "rank_receipts": 12,
+      "exact_marks": 12,
+      "active_marks": 9,
       "missing_marks": 0,
-      "blocked_checks": 28
+      "blocked_checks": 42
     },
     "ETH/USDT": {
-      "pending": 16,
-      "rank_receipts": 5,
-      "exact_marks": 5,
-      "active_marks": 3,
-      "missing_marks": 0,
-      "blocked_checks": 27
-    },
-    "SOL/USDT": {
-      "pending": 9,
+      "pending": 13,
       "rank_receipts": 11,
       "exact_marks": 11,
-      "active_marks": 8,
+      "active_marks": 5,
       "missing_marks": 0,
-      "blocked_checks": 28
+      "blocked_checks": 40
+    },
+    "SOL/USDT": {
+      "pending": 14,
+      "rank_receipts": 16,
+      "exact_marks": 16,
+      "active_marks": 12,
+      "missing_marks": 0,
+      "blocked_checks": 34
     },
     "BNB/USDT": {
-      "pending": 10,
-      "rank_receipts": 10,
-      "exact_marks": 10,
-      "active_marks": 7,
+      "pending": 12,
+      "rank_receipts": 16,
+      "exact_marks": 16,
+      "active_marks": 10,
       "missing_marks": 0,
-      "blocked_checks": 28
+      "blocked_checks": 36
     }
   },
   "paper_approved": false,
   "live_allowed": false,
   "source_errors": {},
-  "observed_ms": 1796417150052
+  "observed_ms": 1796456335099
 }
