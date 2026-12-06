@@ -8,7 +8,7 @@ on:
       - 'requirements.txt'
       - '.github/workflows/core_ci.yml'
   push:
-    branches: ['main']
+    branches: ['main', 'fix/**']
     paths:
       - 'bot/**'
       - 'tests/**'
@@ -34,4 +34,21 @@ jobs:
           cache: pip
       - run: pip install -r requirements.txt pytest
       - run: python -m py_compile bot/*.py tests/test_superlab_gate.py
-      - run: pytest -q tests/test_bot.py tests/test_superlab_gate.py
+      - run: pytest -q tests/test_bot.py tests/test_superlab_gate.py tests/test_market_integrity.py
+
+      - name: Verify real public Bitget candles without orders
+        if: startsWith(github.ref, 'refs/heads/fix/h054-market-integrity-') || startsWith(github.head_ref, 'fix/h054-market-integrity-')
+        run: |
+          python - <<'PY'
+          import ccxt
+          import yaml
+          from bot import signal, market
+          cfg = yaml.safe_load(open("config.yaml"))["strategy"]
+          ppy = signal.ppy_of(None, cfg["timeframe"])
+          minimum = max(signal.bars(cfg["sma_days"], ppy),
+                        signal.bars(cfg["vol_lookback_days"], ppy) + 1,
+                        *(signal.bars(h, ppy) + 1 for h in cfg["horizons_days"]))
+          data = market.closes(ccxt.bitget({"enableRateLimit": True}), cfg["assets"], cfg["timeframe"], min_bars=minimum)
+          print({k: (len(v), str(v.index[0]), str(v.index[-1])) for k,v in data.items()})
+          print(signal.targets(data, cfg, cfg["timeframe"]))
+          PY
