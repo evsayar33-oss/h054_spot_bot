@@ -1,10 +1,10 @@
 {
  "summary_day": "2026-12-05",
- "last_bar": "2026-12-05 20:00:00",
+ "last_bar": "2026-12-06 00:00:00",
  "approved": true,
  "why": "H054-MOM2 local PAPER_ACCEPT (simulation only)",
- "equity": 989.89,
- "updated_at": "2026-12-06T00:10:56+00:00",
+ "equity": 984.45,
+ "updated_at": "2026-12-06T04:11:01+00:00",
  "targets": {
   "BTC/USDT": 0.0,
   "ETH/USDT": 0.0
