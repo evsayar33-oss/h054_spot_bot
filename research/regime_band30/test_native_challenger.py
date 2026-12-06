@@ -16,9 +16,42 @@ class NativeChallenger(unittest.TestCase):
         self.assertAlmostEqual(r["stress"],196/195-1-.006)
     def test_same_feature_not_repeated_and_original_state_untouched(self):
         state={"balance":123}
-        c.observe(state,"BTC/USDT",frame(400),400*c.BAR)
+        c.observe(state,"BTC/USDT",frame(1300),1300*c.BAR)
         first=dict(state[c.VERSION]["BTC/USDT"]["pending"])
-        c.observe(state,"BTC/USDT",frame(400),400*c.BAR)
+        c.observe(state,"BTC/USDT",frame(1300),1300*c.BAR)
         self.assertEqual(state[c.VERSION]["BTC/USDT"]["pending"],first)
         self.assertEqual(state["balance"],123)
         self.assertFalse(c.summary(state)["live_allowed"])
+
+    def test_dynamic_grid_is_distinct_and_frozen(self):
+        self.assertEqual(len({c.dynamic_unrank(i) for i in range(c.DYNAMIC_COUNT)}),c.DYNAMIC_COUNT)
+        self.assertGreater(c.DYNAMIC_COUNT,c.COUNT)
+        state={"balance":123}
+        c.observe(state,"BTC/USDT",frame(1300),1300*c.BAR)
+        import copy
+        old=copy.deepcopy(state)
+        c.observe_dynamic(state,"BTC/USDT",frame(1300),1300*c.BAR)
+        self.assertEqual({k:state[k] for k in old},old)
+        self.assertTrue(state[c.DYNAMIC_VERSION]["BTC/USDT"]["pending"])
+        before=copy.deepcopy(state)
+        c.observe_dynamic(state,"BTC/USDT",frame(1300),1300*c.BAR)
+        self.assertEqual(state,before)
+
+    def test_dynamic_trail_uses_frozen_atr_and_matched_hold(self):
+        import pandas as pd
+        data=pd.DataFrame({"ts":[i*c.BAR for i in range(3)],"o":[100,104,101],
+            "h":[105,105,104],"l":[99,100,100],"c":[104,101,103],"v":[1,1,1]})
+        g=c.clean(data,3*c.BAR)
+        p={"target_ms":0,"side":1,"hold":3,"policy":["trailing_atr",1.,4.],"atr":2.}
+        self.assertIsNone(c.dynamic_settle(g,p,2*c.BAR))
+        r=c.dynamic_settle(g,p,3*c.BAR)
+        self.assertEqual(r["exit_reason"],"ATR_TRAIL")
+        self.assertAlmostEqual(r["gross"],.01)
+        self.assertAlmostEqual(r["hold_control_stress"],.03-.006)
+        self.assertAlmostEqual(r["paired_excess"],-.02)
+
+    def test_dynamic_missing_outcome_and_atr_do_not_invent_data(self):
+        g=c.clean(frame(40),40*c.BAR)
+        self.assertIsNone(c.frozen_atr(g.drop(30*c.BAR),39*c.BAR))
+        p={"target_ms":30*c.BAR,"side":1,"hold":6,"policy":["fixed_atr",1.,2.],"atr":2.}
+        self.assertEqual(c.dynamic_settle(g.drop(32*c.BAR),p,40*c.BAR),{"missing":True})

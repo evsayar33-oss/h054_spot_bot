@@ -4,10 +4,11 @@ on:
   schedule:
     - cron: '12 0,4,8,12,16,20 * * *'
   push:
-    branches: [main]
+    branches: [main, "fix/h054-dynamic-exit-*"]
     paths:
       - '.github/workflows/native_bitget_challenger.yml'
       - 'research/regime_band30/native_challenger.py'
+      - 'research/regime_band30/test_native_challenger.py'
   pull_request:
     paths:
       - '.github/workflows/native_bitget_challenger.yml'
@@ -31,8 +32,23 @@ jobs:
           python-version: '3.11'
       - run: pip install -r requirements.txt
       - run: python -m unittest discover -s research/regime_band30 -p test_native_challenger.py -v
+      - name: Verify native marks without persistent state or orders
+        if: github.event_name == 'pull_request' || startsWith(github.ref, 'refs/heads/fix/h054-dynamic-exit-')
+        run: |
+          python - <<'PY'
+          import ccxt, pandas as pd, time
+          from research.regime_band30.native_challenger import BAR, clean, frozen_atr
+          now=int(time.time()*1000)
+          ex=ccxt.bitget({"enableRateLimit":True})
+          for symbol in ("BTC/USDT","ETH/USDT"):
+              bars=ex.fetch_ohlcv(symbol,"4h",limit=100)
+              g=clean(pd.DataFrame(bars,columns=["ts","o","h","l","c","v"]),now)
+              assert not g.empty and int(g.index[-1])+BAR==now//BAR*BAR
+              assert frozen_atr(g,int(g.index[-1])) is not None
+              print("VERIFIED_NATIVE_ATR",symbol,len(g),int(g.index[-1]))
+          PY
       - name: Restore independent rank state
-        if: github.event_name != 'pull_request'
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         run: |
           set -euo pipefail
           ROOT="$RUNNER_TEMP/native-bitget-state"
@@ -45,11 +61,11 @@ jobs:
           fi
           echo "STATE_ROOT=$ROOT" >> "$GITHUB_ENV"
       - name: Advance actual Bitget marks only
-        if: github.event_name != 'pull_request'
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         run: |
           python -m research.regime_band30.native_challenger --state "$STATE_ROOT/native-challenger/state.json" --out "$STATE_ROOT/native-challenger/latest.json" >> "$GITHUB_STEP_SUMMARY"
       - name: Checkpoint compact state only
-        if: github.event_name != 'pull_request'
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         run: |
           set -euo pipefail
           git -C "$STATE_ROOT" config user.name github-actions[bot]
