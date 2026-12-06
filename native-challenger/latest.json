@@ -4,40 +4,105 @@
   "no_orders": true,
   "symbols": {
     "BTC/USDT": {
-      "pending": 12,
-      "rank_receipts": 31,
-      "exact_marks": 31,
-      "active_marks": 21,
+      "pending": 18,
+      "rank_receipts": 35,
+      "exact_marks": 35,
+      "active_marks": 22,
       "missing_marks": 0,
-      "blocked_checks": 69
+      "blocked_checks": 75
     },
     "ETH/USDT": {
-      "pending": 12,
-      "rank_receipts": 32,
-      "exact_marks": 32,
-      "active_marks": 18,
+      "pending": 14,
+      "rank_receipts": 38,
+      "exact_marks": 38,
+      "active_marks": 21,
       "missing_marks": 0,
-      "blocked_checks": 68
+      "blocked_checks": 76
     },
     "SOL/USDT": {
-      "pending": 14,
-      "rank_receipts": 37,
-      "exact_marks": 37,
+      "pending": 20,
+      "rank_receipts": 38,
+      "exact_marks": 38,
       "active_marks": 26,
       "missing_marks": 0,
-      "blocked_checks": 61
+      "blocked_checks": 70
     },
     "BNB/USDT": {
-      "pending": 12,
-      "rank_receipts": 37,
-      "exact_marks": 37,
-      "active_marks": 26,
+      "pending": 20,
+      "rank_receipts": 38,
+      "exact_marks": 38,
+      "active_marks": 27,
       "missing_marks": 0,
-      "blocked_checks": 63
+      "blocked_checks": 70
     }
   },
   "paper_approved": false,
   "live_allowed": false,
+  "dynamic_exit_research": {
+    "schema": "bitget_native_dynamic_exit_v1",
+    "catalog_size_per_symbol": 6720,
+    "comparison": "SAME_ENTRY_SIDE_HORIZON_2X_COST_CLOSE_MARKS",
+    "symbols": {
+      "BTC/USDT": {
+        "pending": 1,
+        "rank_receipts": 0,
+        "exact_marks": 0,
+        "active_marks": 0,
+        "missing_marks": 0,
+        "blocked_checks": 15,
+        "evaluated_active_ranks": 0,
+        "positive_paired_ranks": 0,
+        "negative_paired_ranks": 0,
+        "tied_paired_ranks": 0,
+        "max_active_marks_per_rank": 0,
+        "rank_counts_descriptive_not_independent_or_selection_adjusted": true
+      },
+      "ETH/USDT": {
+        "pending": 4,
+        "rank_receipts": 0,
+        "exact_marks": 0,
+        "active_marks": 0,
+        "missing_marks": 0,
+        "blocked_checks": 12,
+        "evaluated_active_ranks": 0,
+        "positive_paired_ranks": 0,
+        "negative_paired_ranks": 0,
+        "tied_paired_ranks": 0,
+        "max_active_marks_per_rank": 0,
+        "rank_counts_descriptive_not_independent_or_selection_adjusted": true
+      },
+      "SOL/USDT": {
+        "pending": 16,
+        "rank_receipts": 0,
+        "exact_marks": 0,
+        "active_marks": 0,
+        "missing_marks": 0,
+        "blocked_checks": 0,
+        "evaluated_active_ranks": 0,
+        "positive_paired_ranks": 0,
+        "negative_paired_ranks": 0,
+        "tied_paired_ranks": 0,
+        "max_active_marks_per_rank": 0,
+        "rank_counts_descriptive_not_independent_or_selection_adjusted": true
+      },
+      "BNB/USDT": {
+        "pending": 0,
+        "rank_receipts": 0,
+        "exact_marks": 0,
+        "active_marks": 0,
+        "missing_marks": 0,
+        "blocked_checks": 16,
+        "evaluated_active_ranks": 0,
+        "positive_paired_ranks": 0,
+        "negative_paired_ranks": 0,
+        "tied_paired_ranks": 0,
+        "max_active_marks_per_rank": 0,
+        "rank_counts_descriptive_not_independent_or_selection_adjusted": true
+      }
+    },
+    "paper_approved": false,
+    "live_allowed": false
+  },
   "source_errors": {},
-  "observed_ms": 1796563436088
+  "observed_ms": 1796574904495
 }
