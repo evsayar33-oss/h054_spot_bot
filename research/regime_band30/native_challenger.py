@@ -118,6 +118,122 @@ def observe(state,symbol,frame,now):
         book["pending"][rank]={"registered_ms":now,"target_ms":((now//BAR)+1)*BAR,"side":side,"exit":exit_,"feature_ms":last}
     book["last_feature"]=last
 
+# Independent version: all V1 ranks and mature marks remain unchanged.
+DYNAMIC_VERSION="bitget_native_dynamic_exit_v1"
+DYNAMIC_POLICIES=(("fixed_atr",1.,2.),("fixed_atr",2.,4.),
+                  ("trailing_atr",1.,2.),("trailing_atr",2.,4.))
+DYNAMIC_HOLDS=(6,12)
+DYNAMIC_AXES=(WINDOWS,GROUPS,THRESHOLDS,SIDES,DYNAMIC_HOLDS,DYNAMIC_POLICIES)
+DYNAMIC_COUNT=reduce(mul,map(len,DYNAMIC_AXES))
+
+
+def dynamic_unrank(rank):
+    if not 0<=rank<DYNAMIC_COUNT:raise ValueError("Invalid dynamic rank")
+    result=[]
+    for axis in reversed(DYNAMIC_AXES):
+        rank,i=divmod(rank,len(axis))
+        result.append(axis[i])
+    return tuple(reversed(result))
+
+
+def frozen_atr(g,last):
+    times=list(range(last-14*BAR,last+BAR,BAR))
+    if not all(t in g.index for t in times):return None
+    x=g.loc[times]
+    prev=x.c.shift()
+    tr=pd.concat([x.h-x.l,(x.h-prev).abs(),(x.l-prev).abs()],axis=1).max(axis=1)
+    atr=float(tr.iloc[1:].mean())
+    return atr if math.isfinite(atr) and atr>0 else None
+
+
+def dynamic_settle(g,pending,now):
+    """Mark at completed close only; compare the identical entry/side & horizon."""
+    entry=pending["target_ms"];side=pending["side"];hold=pending["hold"]
+    times=[entry+i*BAR for i in range(hold)]
+    if now<times[-1]+BAR:return None
+    if not all(t in g.index for t in times):
+        if g.empty or g.index[-1]<=times[-1]:return None
+        return {"missing":True}
+    rows=g.loc[times];op=float(rows.iloc[0].o);baseline=float(rows.iloc[-1].c)
+    method,stop,target=pending["policy"];atr=pending["atr"]
+    exit_price=baseline;reason="HORIZON";peak=0.
+    # Frozen absolute ATR from before entry. Check completed closes in order;
+    # neither intrabar ordering nor guaranteed execution price is inferred.
+    if side:
+        for _,r in rows.iterrows():
+            close=float(r.c);move=(close-op)*side
+            if move>=target*atr:
+                exit_price=close;reason="ATR_TARGET";break
+            if move<=-stop*atr or (method=="trailing_atr" and move<=peak-stop*atr):
+                exit_price=close;reason="ATR_TRAIL" if method=="trailing_atr" and peak>0 else "ATR_STOP";break
+            peak=max(peak,move)
+    gross=side*(exit_price/op-1);control=side*(baseline/op-1)
+    return {"missing":False,"active":bool(side),"exit_reason":reason,
+            "gross":gross,"stress":gross-COST[1]*abs(side),
+            "hold_control_stress":control-COST[1]*abs(side),
+            "paired_excess":gross-control}
+
+
+def observe_dynamic(state,symbol,frame,now):
+    b=state.setdefault(DYNAMIC_VERSION,{}).setdefault(symbol,
+        {"next":0,"last_feature":None,"pending":{},"stats":{},"blocked_checks":0})
+    g=clean(frame,now)
+    for rank,pending in list(b["pending"].items()):
+        result=dynamic_settle(g,pending,now)
+        if result is None and now>=pending["target_ms"]+(pending["hold"]+2)*BAR:
+            result={"missing":True}
+        if result is None:continue
+        row=b["stats"].setdefault(rank,{"exact":0,"active":0,"missing":0,
+                "gross":0.,"stress":0.,"hold_control_stress":0.,"paired_excess":0.,"exit_reasons":{}})
+        if result["missing"]:row["missing"]+=1
+        else:
+            row["exact"]+=1;row["active"]+=int(result["active"])
+            for name in ("gross","stress","hold_control_stress","paired_excess"):row[name]+=result[name]
+            reason=result["exit_reason"];row["exit_reasons"][reason]=row["exit_reasons"].get(reason,0)+1
+        del b["pending"][rank]
+    if g.empty:return
+    last=int(g.index[-1])
+    if not 0<=now-last-BAR<BAR or b["last_feature"]==last:return
+    atr=frozen_atr(g,last);cache={}
+    for _ in range(SLOTS):
+        pos=b["next"];b["next"]=(pos+1)%DYNAMIC_COUNT
+        rank=str((pos*137+int(hashlib.sha256(symbol.encode()).hexdigest()[:12],16))%DYNAMIC_COUNT)
+        if rank in b["pending"]:continue
+        n,group,threshold,policy,hold,exit_=dynamic_unrank(int(rank))
+        key=(n,threshold)
+        if key not in cache:cache[key]=features(g,last,n,threshold)
+        side=side_for(cache[key],group,policy)
+        if side is None or atr is None:
+            b["blocked_checks"]+=1;continue
+        b["pending"][rank]={"registered_ms":now,"target_ms":((now//BAR)+1)*BAR,
+            "side":side,"hold":hold,"policy":list(exit_),"atr":atr,"feature_ms":last}
+    b["last_feature"]=last
+
+
+def dynamic_symbol_summary(b):
+    rows=list(b["stats"].values())
+    active=[r for r in rows if r["active"]]
+    return {"pending":len(b["pending"]),"rank_receipts":len(rows),
+            "exact_marks":sum(r["exact"] for r in rows),
+            "active_marks":sum(r["active"] for r in rows),
+            "missing_marks":sum(r["missing"] for r in rows),
+            "blocked_checks":b["blocked_checks"],
+            "evaluated_active_ranks":len(active),
+            "positive_paired_ranks":sum(r["paired_excess"]>1e-12 for r in active),
+            "negative_paired_ranks":sum(r["paired_excess"]<-1e-12 for r in active),
+            "tied_paired_ranks":sum(abs(r["paired_excess"])<=1e-12 for r in active),
+            "max_active_marks_per_rank":max((r["active"] for r in active),default=0),
+            "rank_counts_descriptive_not_independent_or_selection_adjusted":True}
+
+
+def dynamic_summary(state):
+    return {"schema":DYNAMIC_VERSION,"catalog_size_per_symbol":DYNAMIC_COUNT,
+            "comparison":"SAME_ENTRY_SIDE_HORIZON_2X_COST_CLOSE_MARKS",
+            "symbols":{sym:dynamic_symbol_summary(b)
+                       for sym,b in state.get(DYNAMIC_VERSION,{}).items()},
+            "paper_approved":False,"live_allowed":False}
+
+
 def summary(state):
     return {"schema":VERSION,"catalog_size_per_symbol":COUNT,"no_orders":True,
             "symbols":{sym:{"pending":len(b["pending"]),"rank_receipts":len(b["stats"]),
@@ -152,6 +268,7 @@ def main():
                 if cursor>=end:break
             frame=pd.DataFrame(rows,columns=["ts","o","h","l","c","v"])
             observe(state,sym,frame,now)
+            observe_dynamic(state,sym,frame,now)
             if frame.empty or frame.ts.max()+BAR!=end:errors[sym]="WAITING_FRESH_CLOSED_CANDLE"
         except Exception as exc:errors[sym]=type(exc).__name__
     report=summary(state)|{"source_errors":errors,"observed_ms":now}
