@@ -66,7 +66,13 @@ def run(offline: bool = False) -> dict:
         import ccxt
         from bot import market
         pub = ccxt.bitget({"enableRateLimit": True})
-        closes = market.closes(pub, coins, sc["timeframe"])
+        ppy = signal.ppy_of(None, sc["timeframe"])
+        min_bars = max(signal.bars(sc["sma_days"], ppy),
+                       signal.bars(sc["vol_lookback_days"], ppy) + 1,
+                       *(signal.bars(h, ppy) + 1 for h in sc["horizons_days"]))
+        # No state changes, funding accrual, or order planning until every
+        # asset has the same latest closed candle and enough contiguous data.
+        closes = market.closes(pub, coins, sc["timeframe"], min_bars=min_bars)
         rates = {}
         for c in coins:
             try:
