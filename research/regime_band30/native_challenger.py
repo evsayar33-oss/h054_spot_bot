@@ -271,7 +271,7 @@ def main():
             observe_dynamic(state,sym,frame,now)
             if frame.empty or frame.ts.max()+BAR!=end:errors[sym]="WAITING_FRESH_CLOSED_CANDLE"
         except Exception as exc:errors[sym]=type(exc).__name__
-    report=summary(state)|{"source_errors":errors,"observed_ms":now}
+    report=summary(state)|{"dynamic_exit_research":dynamic_summary(state),"source_errors":errors,"observed_ms":now}
     a.state.parent.mkdir(parents=True,exist_ok=True)
     a.state.write_text(json.dumps(state,separators=(",",":"),allow_nan=False))
     a.out.parent.mkdir(parents=True,exist_ok=True)
