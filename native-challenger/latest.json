@@ -4,36 +4,36 @@
   "no_orders": true,
   "symbols": {
     "BTC/USDT": {
-      "pending": 18,
-      "rank_receipts": 46,
-      "exact_marks": 46,
-      "active_marks": 29,
+      "pending": 13,
+      "rank_receipts": 61,
+      "exact_marks": 61,
+      "active_marks": 37,
       "missing_marks": 0,
-      "blocked_checks": 96
+      "blocked_checks": 102
     },
     "ETH/USDT": {
-      "pending": 15,
-      "rank_receipts": 49,
-      "exact_marks": 49,
-      "active_marks": 26,
+      "pending": 12,
+      "rank_receipts": 61,
+      "exact_marks": 61,
+      "active_marks": 29,
       "missing_marks": 0,
-      "blocked_checks": 96
+      "blocked_checks": 103
     },
     "SOL/USDT": {
-      "pending": 21,
-      "rank_receipts": 52,
-      "exact_marks": 52,
-      "active_marks": 31,
+      "pending": 9,
+      "rank_receipts": 69,
+      "exact_marks": 69,
+      "active_marks": 40,
       "missing_marks": 0,
-      "blocked_checks": 87
+      "blocked_checks": 98
     },
     "BNB/USDT": {
-      "pending": 22,
-      "rank_receipts": 48,
-      "exact_marks": 48,
-      "active_marks": 34,
+      "pending": 12,
+      "rank_receipts": 66,
+      "exact_marks": 66,
+      "active_marks": 45,
       "missing_marks": 0,
-      "blocked_checks": 90
+      "blocked_checks": 98
     }
   },
   "paper_approved": false,
@@ -44,12 +44,12 @@
     "comparison": "SAME_ENTRY_SIDE_HORIZON_2X_COST_CLOSE_MARKS",
     "symbols": {
       "BTC/USDT": {
-        "pending": 21,
-        "rank_receipts": 0,
-        "exact_marks": 0,
+        "pending": 20,
+        "rank_receipts": 1,
+        "exact_marks": 1,
         "active_marks": 0,
         "missing_marks": 0,
-        "blocked_checks": 27,
+        "blocked_checks": 43,
         "evaluated_active_ranks": 0,
         "positive_paired_ranks": 0,
         "negative_paired_ranks": 0,
@@ -58,31 +58,31 @@
         "rank_counts_descriptive_not_independent_or_selection_adjusted": true
       },
       "ETH/USDT": {
-        "pending": 21,
-        "rank_receipts": 0,
-        "exact_marks": 0,
-        "active_marks": 0,
+        "pending": 22,
+        "rank_receipts": 2,
+        "exact_marks": 2,
+        "active_marks": 1,
         "missing_marks": 0,
-        "blocked_checks": 27,
-        "evaluated_active_ranks": 0,
+        "blocked_checks": 40,
+        "evaluated_active_ranks": 1,
         "positive_paired_ranks": 0,
         "negative_paired_ranks": 0,
-        "tied_paired_ranks": 0,
-        "max_active_marks_per_rank": 0,
+        "tied_paired_ranks": 1,
+        "max_active_marks_per_rank": 1,
         "rank_counts_descriptive_not_independent_or_selection_adjusted": true
       },
       "SOL/USDT": {
-        "pending": 20,
-        "rank_receipts": 0,
-        "exact_marks": 0,
-        "active_marks": 0,
+        "pending": 28,
+        "rank_receipts": 8,
+        "exact_marks": 8,
+        "active_marks": 5,
         "missing_marks": 0,
         "blocked_checks": 28,
-        "evaluated_active_ranks": 0,
+        "evaluated_active_ranks": 5,
         "positive_paired_ranks": 0,
         "negative_paired_ranks": 0,
-        "tied_paired_ranks": 0,
-        "max_active_marks_per_rank": 0,
+        "tied_paired_ranks": 5,
+        "max_active_marks_per_rank": 1,
         "rank_counts_descriptive_not_independent_or_selection_adjusted": true
       },
       "BNB/USDT": {
@@ -91,7 +91,7 @@
         "exact_marks": 0,
         "active_marks": 0,
         "missing_marks": 0,
-        "blocked_checks": 27,
+        "blocked_checks": 43,
         "evaluated_active_ranks": 0,
         "positive_paired_ranks": 0,
         "negative_paired_ranks": 0,
@@ -104,5 +104,5 @@
     "live_allowed": false
   },
   "source_errors": {},
-  "observed_ms": 1796630398876
+  "observed_ms": 1796680196198
 }
