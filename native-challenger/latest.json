@@ -4,36 +4,36 @@
   "no_orders": true,
   "symbols": {
     "BTC/USDT": {
-      "pending": 13,
-      "rank_receipts": 61,
-      "exact_marks": 61,
-      "active_marks": 37,
-      "missing_marks": 0,
-      "blocked_checks": 102
-    },
-    "ETH/USDT": {
-      "pending": 12,
-      "rank_receipts": 61,
-      "exact_marks": 61,
-      "active_marks": 29,
-      "missing_marks": 0,
-      "blocked_checks": 103
-    },
-    "SOL/USDT": {
-      "pending": 9,
-      "rank_receipts": 69,
-      "exact_marks": 69,
-      "active_marks": 40,
-      "missing_marks": 0,
-      "blocked_checks": 98
-    },
-    "BNB/USDT": {
-      "pending": 12,
+      "pending": 14,
       "rank_receipts": 66,
       "exact_marks": 66,
-      "active_marks": 45,
+      "active_marks": 41,
       "missing_marks": 0,
-      "blocked_checks": 98
+      "blocked_checks": 112
+    },
+    "ETH/USDT": {
+      "pending": 17,
+      "rank_receipts": 65,
+      "exact_marks": 65,
+      "active_marks": 31,
+      "missing_marks": 0,
+      "blocked_checks": 110
+    },
+    "SOL/USDT": {
+      "pending": 12,
+      "rank_receipts": 71,
+      "exact_marks": 71,
+      "active_marks": 42,
+      "missing_marks": 0,
+      "blocked_checks": 109
+    },
+    "BNB/USDT": {
+      "pending": 11,
+      "rank_receipts": 69,
+      "exact_marks": 69,
+      "active_marks": 47,
+      "missing_marks": 0,
+      "blocked_checks": 112
     }
   },
   "paper_approved": false,
@@ -44,59 +44,103 @@
     "comparison": "SAME_ENTRY_SIDE_HORIZON_2X_COST_CLOSE_MARKS",
     "symbols": {
       "BTC/USDT": {
-        "pending": 20,
-        "rank_receipts": 1,
-        "exact_marks": 1,
-        "active_marks": 0,
+        "pending": 28,
+        "rank_receipts": 9,
+        "blocked_reasons_v1": {},
+        "close_path_v1": {
+          "active_marks": 4,
+          "mean_elapsed_bars": 6.0,
+          "mean_control_bars": 6.0,
+          "mean_adverse_close": 0.007774198127299736,
+          "mean_control_adverse_close": 0.007774198127299736,
+          "new_marks_only": true,
+          "not_intrabar_drawdown_or_fills": true
+        },
+        "exact_marks": 9,
+        "active_marks": 4,
         "missing_marks": 0,
         "blocked_checks": 43,
-        "evaluated_active_ranks": 0,
+        "evaluated_active_ranks": 4,
         "positive_paired_ranks": 0,
         "negative_paired_ranks": 0,
-        "tied_paired_ranks": 0,
-        "max_active_marks_per_rank": 0,
+        "tied_paired_ranks": 4,
+        "max_active_marks_per_rank": 1,
         "rank_counts_descriptive_not_independent_or_selection_adjusted": true
       },
       "ETH/USDT": {
-        "pending": 22,
-        "rank_receipts": 2,
-        "exact_marks": 2,
-        "active_marks": 1,
+        "pending": 30,
+        "rank_receipts": 10,
+        "blocked_reasons_v1": {},
+        "close_path_v1": {
+          "active_marks": 7,
+          "mean_elapsed_bars": 6.0,
+          "mean_control_bars": 6.0,
+          "mean_adverse_close": 0.022877414489029135,
+          "mean_control_adverse_close": 0.022877414489029135,
+          "new_marks_only": true,
+          "not_intrabar_drawdown_or_fills": true
+        },
+        "exact_marks": 10,
+        "active_marks": 8,
         "missing_marks": 0,
         "blocked_checks": 40,
-        "evaluated_active_ranks": 1,
+        "evaluated_active_ranks": 8,
         "positive_paired_ranks": 0,
         "negative_paired_ranks": 0,
-        "tied_paired_ranks": 1,
+        "tied_paired_ranks": 8,
         "max_active_marks_per_rank": 1,
         "rank_counts_descriptive_not_independent_or_selection_adjusted": true
       },
       "SOL/USDT": {
-        "pending": 28,
-        "rank_receipts": 8,
-        "exact_marks": 8,
-        "active_marks": 5,
+        "pending": 31,
+        "rank_receipts": 10,
+        "blocked_reasons_v1": {
+          "FEATURES": 11
+        },
+        "close_path_v1": {
+          "active_marks": 1,
+          "mean_elapsed_bars": 6.0,
+          "mean_control_bars": 6.0,
+          "mean_adverse_close": 0.016666666666666607,
+          "mean_control_adverse_close": 0.016666666666666607,
+          "new_marks_only": true,
+          "not_intrabar_drawdown_or_fills": true
+        },
+        "exact_marks": 10,
+        "active_marks": 6,
         "missing_marks": 0,
-        "blocked_checks": 28,
-        "evaluated_active_ranks": 5,
+        "blocked_checks": 39,
+        "evaluated_active_ranks": 6,
         "positive_paired_ranks": 0,
         "negative_paired_ranks": 0,
-        "tied_paired_ranks": 5,
+        "tied_paired_ranks": 6,
         "max_active_marks_per_rank": 1,
         "rank_counts_descriptive_not_independent_or_selection_adjusted": true
       },
       "BNB/USDT": {
-        "pending": 21,
-        "rank_receipts": 0,
-        "exact_marks": 0,
-        "active_marks": 0,
+        "pending": 26,
+        "rank_receipts": 5,
+        "blocked_reasons_v1": {
+          "FEATURES": 6
+        },
+        "close_path_v1": {
+          "active_marks": 2,
+          "mean_elapsed_bars": 6.0,
+          "mean_control_bars": 6.0,
+          "mean_adverse_close": 0.0072937078162420566,
+          "mean_control_adverse_close": 0.0072937078162420566,
+          "new_marks_only": true,
+          "not_intrabar_drawdown_or_fills": true
+        },
+        "exact_marks": 5,
+        "active_marks": 2,
         "missing_marks": 0,
-        "blocked_checks": 43,
-        "evaluated_active_ranks": 0,
+        "blocked_checks": 49,
+        "evaluated_active_ranks": 2,
         "positive_paired_ranks": 0,
         "negative_paired_ranks": 0,
-        "tied_paired_ranks": 0,
-        "max_active_marks_per_rank": 0,
+        "tied_paired_ranks": 2,
+        "max_active_marks_per_rank": 1,
         "rank_counts_descriptive_not_independent_or_selection_adjusted": true
       }
     },
@@ -104,5 +148,5 @@
     "live_allowed": false
   },
   "source_errors": {},
-  "observed_ms": 1796680196198
+  "observed_ms": 1796715729275
 }
