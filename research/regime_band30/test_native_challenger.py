@@ -49,6 +49,14 @@ class NativeChallenger(unittest.TestCase):
         self.assertAlmostEqual(r["gross"],.01)
         self.assertAlmostEqual(r["hold_control_stress"],.03-.006)
         self.assertAlmostEqual(r["paired_excess"],-.02)
+        self.assertEqual(r["elapsed_bars"],2)
+        self.assertEqual(r["control_bars"],3)
+        self.assertEqual(r["adverse_close"],0)
+        # Later control loss cannot be attributed to the already exited policy.
+        data.loc[2,["c","l"]]=[97,96]
+        altered=c.dynamic_settle(c.clean(data,3*c.BAR),p,3*c.BAR)
+        self.assertAlmostEqual(altered["control_adverse_close"],.03)
+        self.assertEqual(altered["adverse_close"],0)
 
     def test_dynamic_missing_outcome_and_atr_do_not_invent_data(self):
         g=c.clean(frame(40),40*c.BAR)
