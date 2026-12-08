@@ -7,11 +7,13 @@ on:
     branches: [main, "fix/h054-dynamic-exit-*"]
     paths:
       - '.github/workflows/native_bitget_challenger.yml'
+      - '.github/workflows/regime_band30_paper.yml'
       - 'research/regime_band30/native_challenger.py'
       - 'research/regime_band30/test_native_challenger.py'
   pull_request:
     paths:
       - '.github/workflows/native_bitget_challenger.yml'
+      - '.github/workflows/regime_band30_paper.yml'
       - 'research/regime_band30/native_challenger.py'
       - 'research/regime_band30/test_native_challenger.py'
 permissions:

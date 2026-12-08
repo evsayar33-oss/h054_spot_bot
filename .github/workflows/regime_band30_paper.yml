@@ -28,7 +28,9 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: regime-band30-paper-state
+  # PRs run read-only regression tests and must not queue behind live PAPER sampling.
+  # Keep every state-writing event in the original shared lock.
+  group: ${{ github.event_name == 'pull_request' && format('regime-band30-pr-{0}', github.event.pull_request.number) || 'regime-band30-paper-state' }}
   cancel-in-progress: false
 jobs:
   h054_external_clock_bridge:

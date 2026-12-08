@@ -298,6 +298,21 @@ def recover_native_gaps(ex, sym, frame, now, fetch, max_requests=3):
     return g.reset_index(),health
 
 
+def fetch_native_window(ex,sym,now,fetch):
+    """Overlapping cursor covers providers that exclude the since boundary."""
+    end=(now//BAR)*BAR;cursor=end-(max(WINDOWS)+16)*BAR
+    rows=[];error=None
+    for _ in range(10):
+        try:batch=fetch(ex.fetch_ohlcv,sym,"4h",since=cursor-BAR,limit=200)
+        except Exception as exc:
+            error="INITIAL_PAGE_"+type(exc).__name__;break
+        new=[r for r in batch if cursor<=int(r[0])<end]
+        if not new:break
+        rows.extend(new);cursor=max(int(r[0]) for r in new)+BAR
+        if cursor>=end:break
+    return pd.DataFrame(rows,columns=["ts","o","h","l","c","v"]),error
+
+
 def main():
     import argparse,json,time
     from pathlib import Path
@@ -314,16 +329,8 @@ def main():
         try:
             # One original source, bounded window. Do not copy the whole history
             # or import the incumbent simulated orders/positions.
-            rows=[];cursor=end-(max(WINDOWS)+16)*BAR
-            for _ in range(10):
-                try:batch=_fetch_retry(ex.fetch_ohlcv,sym,"4h",since=cursor,limit=200)
-                except Exception as exc:
-                    errors[sym]="INITIAL_PAGE_"+type(exc).__name__;break
-                new=[r for r in batch if cursor<=int(r[0])<end]
-                if not new:break
-                rows.extend(new);cursor=max(int(r[0]) for r in new)+BAR
-                if cursor>=end:break
-            frame=pd.DataFrame(rows,columns=["ts","o","h","l","c","v"])
+            frame,error=fetch_native_window(ex,sym,now,_fetch_retry)
+            if error:errors[sym]=error
             frame,coverage[sym]=recover_native_gaps(ex,sym,frame,now,lambda fn,*a,**k:fn(*a,**k))
             observe(state,sym,frame,now)
             observe_dynamic(state,sym,frame,now)
