@@ -63,3 +63,23 @@ class NativeChallenger(unittest.TestCase):
         self.assertIsNone(c.frozen_atr(g.drop(30*c.BAR),39*c.BAR))
         p={"target_ms":30*c.BAR,"side":1,"hold":6,"policy":["fixed_atr",1.,2.],"atr":2.}
         self.assertEqual(c.dynamic_settle(g.drop(32*c.BAR),p,40*c.BAR),{"missing":True})
+
+    def test_bounded_native_gap_repair_retains_exact_rows(self):
+        end=(max(c.WINDOWS)+16)*c.BAR
+        data=frame(max(c.WINDOWS)+16)
+        missing=end-3*c.BAR
+        raw=data.loc[data.ts!=missing].copy()
+        calls=[]
+        class Fake:
+            def fetch_ohlcv(self,symbol,tf,**kwargs):
+                calls.append((symbol,tf,kwargs))
+                return data.loc[data.ts==missing,["ts","o","h","l","c","v"]].values.tolist()
+        out,health=c.recover_native_gaps(Fake(),"BTC/USDT",raw,end,lambda fn,*a,**k:fn(*a,**k))
+        self.assertEqual(health["missing_bars"],0)
+        self.assertEqual(health["recovered_bars"],1)
+        self.assertEqual(health["latest_contiguous_bars"],max(c.WINDOWS)+16)
+        self.assertEqual(len(calls),1)
+        self.assertEqual(out.loc[out.ts==missing,"c"].iloc[0],data.loc[data.ts==missing,"c"].iloc[0])
+        out,health=c.recover_native_gaps(Fake(),"BTC/USDT",raw,end,lambda *a,**k:[],max_requests=1)
+        self.assertEqual(health["missing_bars"],1)
+        self.assertEqual(health["latest_contiguous_bars"],2)
