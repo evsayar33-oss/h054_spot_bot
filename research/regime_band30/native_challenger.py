@@ -156,11 +156,11 @@ def dynamic_settle(g,pending,now):
         return {"missing":True}
     rows=g.loc[times];op=float(rows.iloc[0].o);baseline=float(rows.iloc[-1].c)
     method,stop,target=pending["policy"];atr=pending["atr"]
-    exit_price=baseline;reason="HORIZON";peak=0.
+    exit_price=baseline;reason="HORIZON";peak=0.;elapsed=hold
     # Frozen absolute ATR from before entry. Check completed closes in order;
     # neither intrabar ordering nor guaranteed execution price is inferred.
     if side:
-        for _,r in rows.iterrows():
+        for elapsed,(_,r) in enumerate(rows.iterrows(),1):
             close=float(r.c);move=(close-op)*side
             if move>=target*atr:
                 exit_price=close;reason="ATR_TARGET";break
@@ -168,7 +168,11 @@ def dynamic_settle(g,pending,now):
                 exit_price=close;reason="ATR_TRAIL" if method=="trailing_atr" and peak>0 else "ATR_STOP";break
             peak=max(peak,move)
     gross=side*(exit_price/op-1);control=side*(baseline/op-1)
+    path=[0.]+[side*(float(c)/op-1) for c in rows.c]
     return {"missing":False,"active":bool(side),"exit_reason":reason,
+            "elapsed_bars":elapsed if side else 0,"control_bars":hold if side else 0,
+            "adverse_close":-min(path[:elapsed+1]) if side else 0.,
+            "control_adverse_close":-min(path),
             "gross":gross,"stress":gross-COST[1]*abs(side),
             "hold_control_stress":control-COST[1]*abs(side),
             "paired_excess":gross-control}
@@ -190,6 +194,10 @@ def observe_dynamic(state,symbol,frame,now):
             row["exact"]+=1;row["active"]+=int(result["active"])
             for name in ("gross","stress","hold_control_stress","paired_excess"):row[name]+=result[name]
             reason=result["exit_reason"];row["exit_reasons"][reason]=row["exit_reasons"].get(reason,0)+1
+            if result["active"]:
+                path=row.setdefault("close_path_v1",{"n":0,"elapsed_bars":0,"control_bars":0,"adverse_close":0.,"control_adverse_close":0.})
+                path["n"]+=1
+                for field in ("elapsed_bars","control_bars","adverse_close","control_adverse_close"):path[field]+=result[field]
         del b["pending"][rank]
     if g.empty:return
     last=int(g.index[-1])
@@ -204,7 +212,11 @@ def observe_dynamic(state,symbol,frame,now):
         if key not in cache:cache[key]=features(g,last,n,threshold)
         side=side_for(cache[key],group,policy)
         if side is None or atr is None:
-            b["blocked_checks"]+=1;continue
+            b["blocked_checks"]+=1
+            causes=b.setdefault("blocked_reasons_v1",{})
+            reason="ATR_AND_FEATURES" if atr is None and side is None else "ATR" if atr is None else "FEATURES"
+            causes[reason]=causes.get(reason,0)+1
+            continue
         b["pending"][rank]={"registered_ms":now,"target_ms":((now//BAR)+1)*BAR,
             "side":side,"hold":hold,"policy":list(exit_),"atr":atr,"feature_ms":last}
     b["last_feature"]=last
@@ -213,7 +225,15 @@ def observe_dynamic(state,symbol,frame,now):
 def dynamic_symbol_summary(b):
     rows=list(b["stats"].values())
     active=[r for r in rows if r["active"]]
+    paths=[r["close_path_v1"] for r in rows if "close_path_v1" in r]
+    n=sum(r["n"] for r in paths)
     return {"pending":len(b["pending"]),"rank_receipts":len(rows),
+            "blocked_reasons_v1":b.get("blocked_reasons_v1",{}),
+            "close_path_v1":{"active_marks":n,"mean_elapsed_bars":sum(r["elapsed_bars"] for r in paths)/n if n else None,
+                             "mean_control_bars":sum(r["control_bars"] for r in paths)/n if n else None,
+                             "mean_adverse_close":sum(r["adverse_close"] for r in paths)/n if n else None,
+                             "mean_control_adverse_close":sum(r["control_adverse_close"] for r in paths)/n if n else None,
+                             "new_marks_only":True,"not_intrabar_drawdown_or_fills":True},
             "exact_marks":sum(r["exact"] for r in rows),
             "active_marks":sum(r["active"] for r in rows),
             "missing_marks":sum(r["missing"] for r in rows),
