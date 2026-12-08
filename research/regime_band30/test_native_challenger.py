@@ -83,3 +83,17 @@ class NativeChallenger(unittest.TestCase):
         out,health=c.recover_native_gaps(Fake(),"BTC/USDT",raw,end,lambda *a,**k:[],max_requests=1)
         self.assertEqual(health["missing_bars"],1)
         self.assertEqual(health["latest_contiguous_bars"],2)
+
+    def test_page_overlap_prevents_since_exclusive_boundary_gaps(self):
+        n=max(c.WINDOWS)+16;data=frame(n)
+        end=n*c.BAR
+        for exclusive in (False,True):
+            class Fake:
+                def fetch_ohlcv(self,symbol,tf,since,limit):
+                    mask=data.ts>since if exclusive else data.ts>=since
+                    return data.loc[mask,["ts","o","h","l","c","v"]].head(limit).values.tolist()
+            out,error=c.fetch_native_window(Fake(),"BTC/USDT",end,lambda fn,*a,**k:fn(*a,**k))
+            self.assertIsNone(error)
+            self.assertEqual(len(out),n)
+            self.assertEqual(len(c.clean(out,end)),n)
+            self.assertEqual(list(out.ts),list(data.ts))
