@@ -151,44 +151,44 @@
   "source_coverage_v1": {
     "BTC/USDT": {
       "requested_bars": 1216,
-      "exact_bars": 1213,
-      "recovered_bars": 3,
-      "missing_bars": 3,
-      "latest_contiguous_bars": 813,
-      "repair_requests": 3,
+      "exact_bars": 1216,
+      "recovered_bars": 0,
+      "missing_bars": 0,
+      "latest_contiguous_bars": 1216,
+      "repair_requests": 0,
       "repair_errors": [],
       "source": "BITGET_4H_ONLY"
     },
     "ETH/USDT": {
       "requested_bars": 1216,
-      "exact_bars": 1213,
-      "recovered_bars": 3,
-      "missing_bars": 3,
-      "latest_contiguous_bars": 813,
-      "repair_requests": 3,
+      "exact_bars": 1216,
+      "recovered_bars": 0,
+      "missing_bars": 0,
+      "latest_contiguous_bars": 1216,
+      "repair_requests": 0,
       "repair_errors": [],
       "source": "BITGET_4H_ONLY"
     },
     "SOL/USDT": {
       "requested_bars": 1216,
-      "exact_bars": 1213,
-      "recovered_bars": 3,
-      "missing_bars": 3,
-      "latest_contiguous_bars": 813,
-      "repair_requests": 3,
+      "exact_bars": 1216,
+      "recovered_bars": 0,
+      "missing_bars": 0,
+      "latest_contiguous_bars": 1216,
+      "repair_requests": 0,
       "repair_errors": [],
       "source": "BITGET_4H_ONLY"
     },
     "BNB/USDT": {
       "requested_bars": 1216,
-      "exact_bars": 1213,
-      "recovered_bars": 3,
-      "missing_bars": 3,
-      "latest_contiguous_bars": 813,
-      "repair_requests": 3,
+      "exact_bars": 1216,
+      "recovered_bars": 0,
+      "missing_bars": 0,
+      "latest_contiguous_bars": 1216,
+      "repair_requests": 0,
       "repair_errors": [],
       "source": "BITGET_4H_ONLY"
     }
   },
-  "observed_ms": 1796716193546
+  "observed_ms": 1796716529840
 }
