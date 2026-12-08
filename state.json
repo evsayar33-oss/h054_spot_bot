@@ -640,8 +640,8 @@
   "finalized": false,
   "independent_marks": {
     "BNB/USDT": {
-      "bars": 4232,
-      "last_checked": 1796730654529,
+      "bars": 4233,
+      "last_checked": 1796731861213,
       "rules": {
         "mean_1080": {
           "missing": 0,
@@ -658,28 +658,28 @@
           "sum_signed_gross": 0.0
         },
         "mean_180": {
-          "feature_ms": 1796688000000,
+          "feature_ms": 1796716800000,
           "missing": 0,
-          "n": 20,
+          "n": 21,
           "pending": {
-            "registered_ms": 1796703048280,
+            "registered_ms": 1796731861213,
             "side": -1,
-            "target_ms": 1796716800000
+            "target_ms": 1796745600000
           },
           "status": "OBSERVING",
-          "sum_signed_gross": 0.10422920894260024
+          "sum_signed_gross": 0.10376245929821915
         },
         "mean_30": {
-          "feature_ms": 1796688000000,
+          "feature_ms": 1796716800000,
           "missing": 0,
-          "n": 20,
+          "n": 21,
           "pending": {
-            "registered_ms": 1796703048280,
+            "registered_ms": 1796731861213,
             "side": -1,
-            "target_ms": 1796716800000
+            "target_ms": 1796745600000
           },
           "status": "OBSERVING",
-          "sum_signed_gross": 0.019432356160943742
+          "sum_signed_gross": 0.01896560651656265
         },
         "mean_360": {
           "feature_ms": 1796227200000,
@@ -697,16 +697,16 @@
           "sum_signed_gross": 0.0
         },
         "mean_90": {
-          "feature_ms": 1796688000000,
+          "feature_ms": 1796716800000,
           "missing": 0,
-          "n": 20,
+          "n": 21,
           "pending": {
-            "registered_ms": 1796703048280,
+            "registered_ms": 1796731861213,
             "side": -1,
-            "target_ms": 1796716800000
+            "target_ms": 1796745600000
           },
           "status": "OBSERVING",
-          "sum_signed_gross": 0.019432356160943742
+          "sum_signed_gross": 0.01896560651656265
         },
         "momentum_1080": {
           "missing": 0,
@@ -723,28 +723,28 @@
           "sum_signed_gross": 0.0
         },
         "momentum_180": {
-          "feature_ms": 1796688000000,
+          "feature_ms": 1796716800000,
           "missing": 0,
-          "n": 20,
+          "n": 21,
           "pending": {
-            "registered_ms": 1796703048280,
+            "registered_ms": 1796731861213,
             "side": -1,
-            "target_ms": 1796716800000
+            "target_ms": 1796745600000
           },
           "status": "OBSERVING",
-          "sum_signed_gross": 0.10422920894260024
+          "sum_signed_gross": 0.10376245929821915
         },
         "momentum_30": {
-          "feature_ms": 1796688000000,
+          "feature_ms": 1796716800000,
           "missing": 0,
-          "n": 20,
+          "n": 21,
           "pending": {
-            "registered_ms": 1796703048280,
+            "registered_ms": 1796731861213,
             "side": -1,
-            "target_ms": 1796716800000
+            "target_ms": 1796745600000
           },
           "status": "OBSERVING",
-          "sum_signed_gross": 0.019432356160943742
+          "sum_signed_gross": 0.01896560651656265
         },
         "momentum_360": {
           "feature_ms": 1796227200000,
@@ -762,16 +762,16 @@
           "sum_signed_gross": 0.0
         },
         "momentum_90": {
-          "feature_ms": 1796688000000,
+          "feature_ms": 1796716800000,
           "missing": 0,
-          "n": 20,
+          "n": 21,
           "pending": {
-            "registered_ms": 1796703048280,
+            "registered_ms": 1796731861213,
             "side": -1,
-            "target_ms": 1796716800000
+            "target_ms": 1796745600000
           },
           "status": "OBSERVING",
-          "sum_signed_gross": 0.10422920894260024
+          "sum_signed_gross": 0.10376245929821915
         },
         "reverse_1080": {
           "missing": 0,
@@ -788,28 +788,28 @@
           "sum_signed_gross": 0.0
         },
         "reverse_180": {
-          "feature_ms": 1796688000000,
+          "feature_ms": 1796716800000,
           "missing": 0,
-          "n": 20,
+          "n": 21,
           "pending": {
-            "registered_ms": 1796703048280,
+            "registered_ms": 1796731861213,
             "side": 1,
-            "target_ms": 1796716800000
+            "target_ms": 1796745600000
           },
           "status": "OBSERVING",
-          "sum_signed_gross": -0.10422920894260024
+          "sum_signed_gross": -0.10376245929821915
         },
         "reverse_30": {
-          "feature_ms": 1796688000000,
+          "feature_ms": 1796716800000,
           "missing": 0,
-          "n": 20,
+          "n": 21,
           "pending": {
-            "registered_ms": 1796703048280,
+            "registered_ms": 1796731861213,
             "side": 1,
-            "target_ms": 1796716800000
+            "target_ms": 1796745600000
           },
           "status": "OBSERVING",
-          "sum_signed_gross": -0.019432356160943742
+          "sum_signed_gross": -0.01896560651656265
         },
         "reverse_360": {
           "feature_ms": 1796227200000,
@@ -827,22 +827,22 @@
           "sum_signed_gross": 0.0
         },
         "reverse_90": {
-          "feature_ms": 1796688000000,
+          "feature_ms": 1796716800000,
           "missing": 0,
-          "n": 20,
+          "n": 21,
           "pending": {
-            "registered_ms": 1796703048280,
+            "registered_ms": 1796731861213,
             "side": 1,
-            "target_ms": 1796716800000
+            "target_ms": 1796745600000
           },
           "status": "OBSERVING",
-          "sum_signed_gross": -0.10422920894260024
+          "sum_signed_gross": -0.10376245929821915
         }
       }
     },
     "BTC/USDT": {
-      "bars": 4232,
-      "last_checked": 1796730654529,
+      "bars": 4233,
+      "last_checked": 1796731861213,
       "rules": {
         "mean_1080": {
           "missing": 0,
@@ -859,28 +859,28 @@
           "sum_signed_gross": 0.0
         },
         "mean_180": {
-          "feature_ms": 1796688000000,
+          "feature_ms": 1796716800000,
           "missing": 0,
-          "n": 20,
+          "n": 21,
           "pending": {
-            "registered_ms": 1796703048280,
+            "registered_ms": 1796731861213,
             "side": -1,
-            "target_ms": 1796716800000
+            "target_ms": 1796745600000
           },
           "status": "OBSERVING",
-          "sum_signed_gross": 0.15658754951355658
+          "sum_signed_gross": 0.15096311174205124
         },
         "mean_30": {
-          "feature_ms": 1796688000000,
+          "feature_ms": 1796716800000,
           "missing": 0,
-          "n": 20,
+          "n": 21,
           "pending": {
-            "registered_ms": 1796703048280,
-            "side": -1,
-            "target_ms": 1796716800000
+            "registered_ms": 1796731861213,
+            "side": 1,
+            "target_ms": 1796745600000
           },
           "status": "OBSERVING",
-          "sum_signed_gross": 0.15280811877950062
+          "sum_signed_gross": 0.14718368100799528
         },
         "mean_360": {
           "feature_ms": 1796227200000,
@@ -898,16 +898,16 @@
           "sum_signed_gross": 0.0
         },
         "mean_90": {
-          "feature_ms": 1796688000000,
+          "feature_ms": 1796716800000,
           "missing": 0,
-          "n": 20,
+          "n": 21,
           "pending": {
-            "registered_ms": 1796703048280,
+            "registered_ms": 1796731861213,
             "side": -1,
-            "target_ms": 1796716800000
+            "target_ms": 1796745600000
           },
           "status": "OBSERVING",
-          "sum_signed_gross": 0.1443668153912866
+          "sum_signed_gross": 0.13874237761978125
         },
         "momentum_1080": {
           "missing": 0,
@@ -924,28 +924,28 @@
           "sum_signed_gross": 0.0
         },
         "momentum_180": {
-          "feature_ms": 1796688000000,
+          "feature_ms": 1796716800000,
           "missing": 0,
-          "n": 20,
+          "n": 21,
           "pending": {
-            "registered_ms": 1796703048280,
+            "registered_ms": 1796731861213,
             "side": -1,
-            "target_ms": 1796716800000
+            "target_ms": 1796745600000
           },
           "status": "OBSERVING",
-          "sum_signed_gross": 0.15658754951355658
+          "sum_signed_gross": 0.15096311174205124
         },
         "momentum_30": {
-          "feature_ms": 1796688000000,
+          "feature_ms": 1796716800000,
           "missing": 0,
-          "n": 20,
+          "n": 21,
           "pending": {
-            "registered_ms": 1796703048280,
+            "registered_ms": 1796731861213,
             "side": -1,
-            "target_ms": 1796716800000
+            "target_ms": 1796745600000
           },
           "status": "OBSERVING",
-          "sum_signed_gross": 0.1443668153912866
+          "sum_signed_gross": 0.13874237761978125
         },
         "momentum_360": {
           "feature_ms": 1796227200000,
@@ -963,16 +963,16 @@
           "sum_signed_gross": 0.0
         },
         "momentum_90": {
-          "feature_ms": 1796688000000,
+          "feature_ms": 1796716800000,
           "missing": 0,
-          "n": 20,
+          "n": 21,
           "pending": {
-            "registered_ms": 1796703048280,
+            "registered_ms": 1796731861213,
             "side": -1,
-            "target_ms": 1796716800000
+            "target_ms": 1796745600000
           },
           "status": "OBSERVING",
-          "sum_signed_gross": 0.15658754951355658
+          "sum_signed_gross": 0.15096311174205124
         },
         "reverse_1080": {
           "missing": 0,
@@ -989,28 +989,28 @@
           "sum_signed_gross": 0.0
         },
         "reverse_180": {
-          "feature_ms": 1796688000000,
+          "feature_ms": 1796716800000,
           "missing": 0,
-          "n": 20,
+          "n": 21,
           "pending": {
-            "registered_ms": 1796703048280,
+            "registered_ms": 1796731861213,
             "side": 1,
-            "target_ms": 1796716800000
+            "target_ms": 1796745600000
           },
           "status": "OBSERVING",
-          "sum_signed_gross": -0.15658754951355658
+          "sum_signed_gross": -0.15096311174205124
         },
         "reverse_30": {
-          "feature_ms": 1796688000000,
+          "feature_ms": 1796716800000,
           "missing": 0,
-          "n": 20,
+          "n": 21,
           "pending": {
-            "registered_ms": 1796703048280,
+            "registered_ms": 1796731861213,
             "side": 1,
-            "target_ms": 1796716800000
+            "target_ms": 1796745600000
           },
           "status": "OBSERVING",
-          "sum_signed_gross": -0.1443668153912866
+          "sum_signed_gross": -0.13874237761978125
         },
         "reverse_360": {
           "feature_ms": 1796227200000,
@@ -1028,22 +1028,22 @@
           "sum_signed_gross": 0.0
         },
         "reverse_90": {
-          "feature_ms": 1796688000000,
+          "feature_ms": 1796716800000,
           "missing": 0,
-          "n": 20,
+          "n": 21,
           "pending": {
-            "registered_ms": 1796703048280,
+            "registered_ms": 1796731861213,
             "side": 1,
-            "target_ms": 1796716800000
+            "target_ms": 1796745600000
           },
           "status": "OBSERVING",
-          "sum_signed_gross": -0.15658754951355658
+          "sum_signed_gross": -0.15096311174205124
         }
       }
     },
     "ETH/USDT": {
-      "bars": 4232,
-      "last_checked": 1796730654529,
+      "bars": 4233,
+      "last_checked": 1796731861213,
       "rules": {
         "mean_1080": {
           "missing": 0,
@@ -1060,28 +1060,28 @@
           "sum_signed_gross": 0.0
         },
         "mean_180": {
-          "feature_ms": 1796688000000,
+          "feature_ms": 1796716800000,
           "missing": 0,
-          "n": 20,
+          "n": 21,
           "pending": {
-            "registered_ms": 1796703048280,
+            "registered_ms": 1796731861213,
             "side": -1,
-            "target_ms": 1796716800000
+            "target_ms": 1796745600000
           },
           "status": "OBSERVING",
-          "sum_signed_gross": 0.013491503020571671
+          "sum_signed_gross": 0.002161276138672341
         },
         "mean_30": {
-          "feature_ms": 1796688000000,
+          "feature_ms": 1796716800000,
           "missing": 0,
-          "n": 20,
+          "n": 21,
           "pending": {
-            "registered_ms": 1796703048280,
+            "registered_ms": 1796731861213,
             "side": -1,
-            "target_ms": 1796716800000
+            "target_ms": 1796745600000
           },
           "status": "OBSERVING",
-          "sum_signed_gross": 0.03590551349410409
+          "sum_signed_gross": 0.02457528661220476
         },
         "mean_360": {
           "feature_ms": 1796227200000,
@@ -1099,16 +1099,16 @@
           "sum_signed_gross": 0.0
         },
         "mean_90": {
-          "feature_ms": 1796688000000,
+          "feature_ms": 1796716800000,
           "missing": 0,
-          "n": 20,
+          "n": 21,
           "pending": {
-            "registered_ms": 1796703048280,
+            "registered_ms": 1796731861213,
             "side": -1,
-            "target_ms": 1796716800000
+            "target_ms": 1796745600000
           },
           "status": "OBSERVING",
-          "sum_signed_gross": 0.013491503020571671
+          "sum_signed_gross": 0.002161276138672341
         },
         "momentum_1080": {
           "missing": 0,
@@ -1125,28 +1125,28 @@
           "sum_signed_gross": 0.0
         },
         "momentum_180": {
-          "feature_ms": 1796688000000,
+          "feature_ms": 1796716800000,
           "missing": 0,
-          "n": 20,
+          "n": 21,
           "pending": {
-            "registered_ms": 1796703048280,
+            "registered_ms": 1796731861213,
             "side": -1,
-            "target_ms": 1796716800000
+            "target_ms": 1796745600000
           },
           "status": "OBSERVING",
-          "sum_signed_gross": 0.013491503020571671
+          "sum_signed_gross": 0.002161276138672341
         },
         "momentum_30": {
-          "feature_ms": 1796688000000,
+          "feature_ms": 1796716800000,
           "missing": 0,
-          "n": 20,
+          "n": 21,
           "pending": {
-            "registered_ms": 1796703048280,
+            "registered_ms": 1796731861213,
             "side": -1,
-            "target_ms": 1796716800000
+            "target_ms": 1796745600000
           },
           "status": "OBSERVING",
-          "sum_signed_gross": 0.021761740446817224
+          "sum_signed_gross": 0.010431513564917894
         },
         "momentum_360": {
           "feature_ms": 1796227200000,
@@ -1164,16 +1164,16 @@
           "sum_signed_gross": 0.0
         },
         "momentum_90": {
-          "feature_ms": 1796688000000,
+          "feature_ms": 1796716800000,
           "missing": 0,
-          "n": 20,
+          "n": 21,
           "pending": {
-            "registered_ms": 1796703048280,
+            "registered_ms": 1796731861213,
             "side": -1,
-            "target_ms": 1796716800000
+            "target_ms": 1796745600000
           },
           "status": "OBSERVING",
-          "sum_signed_gross": 0.013491503020571671
+          "sum_signed_gross": 0.002161276138672341
         },
         "reverse_1080": {
           "missing": 0,
@@ -1190,28 +1190,28 @@
           "sum_signed_gross": 0.0
         },
         "reverse_180": {
-          "feature_ms": 1796688000000,
+          "feature_ms": 1796716800000,
           "missing": 0,
-          "n": 20,
+          "n": 21,
           "pending": {
-            "registered_ms": 1796703048280,
+            "registered_ms": 1796731861213,
             "side": 1,
-            "target_ms": 1796716800000
+            "target_ms": 1796745600000
           },
           "status": "OBSERVING",
-          "sum_signed_gross": -0.013491503020571671
+          "sum_signed_gross": -0.002161276138672341
         },
         "reverse_30": {
-          "feature_ms": 1796688000000,
+          "feature_ms": 1796716800000,
           "missing": 0,
-          "n": 20,
+          "n": 21,
           "pending": {
-            "registered_ms": 1796703048280,
+            "registered_ms": 1796731861213,
             "side": 1,
-            "target_ms": 1796716800000
+            "target_ms": 1796745600000
           },
           "status": "OBSERVING",
-          "sum_signed_gross": -0.021761740446817224
+          "sum_signed_gross": -0.010431513564917894
         },
         "reverse_360": {
           "feature_ms": 1796227200000,
@@ -1229,22 +1229,22 @@
           "sum_signed_gross": 0.0
         },
         "reverse_90": {
-          "feature_ms": 1796688000000,
+          "feature_ms": 1796716800000,
           "missing": 0,
-          "n": 20,
+          "n": 21,
           "pending": {
-            "registered_ms": 1796703048280,
+            "registered_ms": 1796731861213,
             "side": 1,
-            "target_ms": 1796716800000
+            "target_ms": 1796745600000
           },
           "status": "OBSERVING",
-          "sum_signed_gross": -0.013491503020571671
+          "sum_signed_gross": -0.002161276138672341
         }
       }
     },
     "SOL/USDT": {
-      "bars": 4232,
-      "last_checked": 1796730654529,
+      "bars": 4233,
+      "last_checked": 1796731861213,
       "rules": {
         "mean_1080": {
           "missing": 0,
@@ -1261,28 +1261,28 @@
           "sum_signed_gross": 0.0
         },
         "mean_180": {
-          "feature_ms": 1796688000000,
+          "feature_ms": 1796716800000,
           "missing": 0,
-          "n": 20,
+          "n": 21,
           "pending": {
-            "registered_ms": 1796703048280,
+            "registered_ms": 1796731861213,
             "side": -1,
-            "target_ms": 1796716800000
+            "target_ms": 1796745600000
           },
           "status": "OBSERVING",
-          "sum_signed_gross": 0.06117949878100892
+          "sum_signed_gross": 0.046896185052223927
         },
         "mean_30": {
-          "feature_ms": 1796688000000,
+          "feature_ms": 1796716800000,
           "missing": 0,
-          "n": 20,
+          "n": 21,
           "pending": {
-            "registered_ms": 1796703048280,
+            "registered_ms": 1796731861213,
             "side": -1,
-            "target_ms": 1796716800000
+            "target_ms": 1796745600000
           },
           "status": "OBSERVING",
-          "sum_signed_gross": 0.09482418627638423
+          "sum_signed_gross": 0.08054087254759923
         },
         "mean_360": {
           "feature_ms": 1796227200000,
@@ -1300,16 +1300,16 @@
           "sum_signed_gross": 0.0
         },
         "mean_90": {
-          "feature_ms": 1796688000000,
+          "feature_ms": 1796716800000,
           "missing": 0,
-          "n": 20,
+          "n": 21,
           "pending": {
-            "registered_ms": 1796703048280,
+            "registered_ms": 1796731861213,
             "side": -1,
-            "target_ms": 1796716800000
+            "target_ms": 1796745600000
           },
           "status": "OBSERVING",
-          "sum_signed_gross": 0.09482418627638423
+          "sum_signed_gross": 0.08054087254759923
         },
         "momentum_1080": {
           "missing": 0,
@@ -1326,28 +1326,28 @@
           "sum_signed_gross": 0.0
         },
         "momentum_180": {
-          "feature_ms": 1796688000000,
+          "feature_ms": 1796716800000,
           "missing": 0,
-          "n": 20,
+          "n": 21,
           "pending": {
-            "registered_ms": 1796703048280,
+            "registered_ms": 1796731861213,
             "side": -1,
-            "target_ms": 1796716800000
+            "target_ms": 1796745600000
           },
           "status": "OBSERVING",
-          "sum_signed_gross": 0.06117949878100892
+          "sum_signed_gross": 0.046896185052223927
         },
         "momentum_30": {
-          "feature_ms": 1796688000000,
+          "feature_ms": 1796716800000,
           "missing": 0,
-          "n": 20,
+          "n": 21,
           "pending": {
-            "registered_ms": 1796703048280,
+            "registered_ms": 1796731861213,
             "side": -1,
-            "target_ms": 1796716800000
+            "target_ms": 1796745600000
           },
           "status": "OBSERVING",
-          "sum_signed_gross": 0.08785357902896018
+          "sum_signed_gross": 0.07357026530017519
         },
         "momentum_360": {
           "feature_ms": 1796227200000,
@@ -1365,16 +1365,16 @@
           "sum_signed_gross": 0.0
         },
         "momentum_90": {
-          "feature_ms": 1796688000000,
+          "feature_ms": 1796716800000,
           "missing": 0,
-          "n": 20,
+          "n": 21,
           "pending": {
-            "registered_ms": 1796703048280,
+            "registered_ms": 1796731861213,
             "side": -1,
-            "target_ms": 1796716800000
+            "target_ms": 1796745600000
           },
           "status": "OBSERVING",
-          "sum_signed_gross": 0.06715903615156804
+          "sum_signed_gross": 0.052875722422783045
         },
         "reverse_1080": {
           "missing": 0,
@@ -1391,28 +1391,28 @@
           "sum_signed_gross": 0.0
         },
         "reverse_180": {
-          "feature_ms": 1796688000000,
+          "feature_ms": 1796716800000,
           "missing": 0,
-          "n": 20,
+          "n": 21,
           "pending": {
-            "registered_ms": 1796703048280,
+            "registered_ms": 1796731861213,
             "side": 1,
-            "target_ms": 1796716800000
+            "target_ms": 1796745600000
           },
           "status": "OBSERVING",
-          "sum_signed_gross": -0.06117949878100892
+          "sum_signed_gross": -0.046896185052223927
         },
         "reverse_30": {
-          "feature_ms": 1796688000000,
+          "feature_ms": 1796716800000,
           "missing": 0,
-          "n": 20,
+          "n": 21,
           "pending": {
-            "registered_ms": 1796703048280,
+            "registered_ms": 1796731861213,
             "side": 1,
-            "target_ms": 1796716800000
+            "target_ms": 1796745600000
           },
           "status": "OBSERVING",
-          "sum_signed_gross": -0.08785357902896018
+          "sum_signed_gross": -0.07357026530017519
         },
         "reverse_360": {
           "feature_ms": 1796227200000,
@@ -1430,21 +1430,21 @@
           "sum_signed_gross": 0.0
         },
         "reverse_90": {
-          "feature_ms": 1796688000000,
+          "feature_ms": 1796716800000,
           "missing": 0,
-          "n": 20,
+          "n": 21,
           "pending": {
-            "registered_ms": 1796703048280,
+            "registered_ms": 1796731861213,
             "side": 1,
-            "target_ms": 1796716800000
+            "target_ms": 1796745600000
           },
           "status": "OBSERVING",
-          "sum_signed_gross": -0.06715903615156804
+          "sum_signed_gross": -0.052875722422783045
         }
       }
     }
   },
-  "last_candle_ms": 1796702400000,
+  "last_candle_ms": 1796716800000,
   "outages": [
     {
       "error": "ValueError",
@@ -1479,7 +1479,7 @@
         "cash": 10000.0,
         "end_ms": 1802547247202,
         "finalized": false,
-        "last_candle_ms": 1796702400000,
+        "last_candle_ms": 1796716800000,
         "outages": [],
         "qty": {
           "BNB/USDT": 0.0,
@@ -4496,6 +4496,64 @@
                 "top_ask_notional_usdt": 8548.67378,
                 "top_bid_notional_usdt": 1104.090285,
                 "ts": 1796717611265
+              }
+            },
+            "trades": 0,
+            "weights": {
+              "BNB/USDT": 0.0,
+              "BTC/USDT": 0.0,
+              "ETH/USDT": 0.0,
+              "SOL/USDT": 0.0
+            }
+          },
+          {
+            "candle_ms": 1796716800000,
+            "nav": 10000.0,
+            "observed_ms": 1796731861213,
+            "quotes": {
+              "BNB/USDT": {
+                "ask": 450.25,
+                "ask_size": 0.1493,
+                "bid": 450.21,
+                "bid_size": 1.322,
+                "received_ms": 1796732012401,
+                "source": "bitget_spot_orderbook",
+                "top_ask_notional_usdt": 67.222325,
+                "top_bid_notional_usdt": 595.17762,
+                "ts": 1796732012341
+              },
+              "BTC/USDT": {
+                "ask": 47898.65,
+                "ask_size": 0.226051,
+                "bid": 47898.64,
+                "bid_size": 0.245751,
+                "received_ms": 1796732012035,
+                "source": "bitget_spot_orderbook",
+                "top_ask_notional_usdt": 10827.537731,
+                "top_bid_notional_usdt": 11771.138679,
+                "ts": 1796732011936
+              },
+              "ETH/USDT": {
+                "ask": 1456.43,
+                "ask_size": 16.2045,
+                "bid": 1456.42,
+                "bid_size": 3.238,
+                "received_ms": 1796732012159,
+                "source": "bitget_spot_orderbook",
+                "top_ask_notional_usdt": 23600.719935,
+                "top_bid_notional_usdt": 4715.88796,
+                "ts": 1796732011481
+              },
+              "SOL/USDT": {
+                "ask": 60.3,
+                "ask_size": 69.1942,
+                "bid": 60.29,
+                "bid_size": 14.74,
+                "received_ms": 1796732012281,
+                "source": "bitget_spot_orderbook",
+                "top_ask_notional_usdt": 4172.41026,
+                "top_bid_notional_usdt": 888.6746,
+                "ts": 1796732011257
               }
             },
             "trades": 0,
@@ -4513,7 +4571,7 @@
         "cash": 10000.0,
         "end_ms": 1802547247202,
         "finalized": false,
-        "last_candle_ms": 1796702400000,
+        "last_candle_ms": 1796716800000,
         "outages": [],
         "qty": {
           "BNB/USDT": 0.0,
@@ -7530,6 +7588,64 @@
                 "top_ask_notional_usdt": 8548.67378,
                 "top_bid_notional_usdt": 1104.090285,
                 "ts": 1796717611265
+              }
+            },
+            "trades": 0,
+            "weights": {
+              "BNB/USDT": 0.0,
+              "BTC/USDT": 0.0,
+              "ETH/USDT": 0.0,
+              "SOL/USDT": 0.0
+            }
+          },
+          {
+            "candle_ms": 1796716800000,
+            "nav": 10000.0,
+            "observed_ms": 1796731861213,
+            "quotes": {
+              "BNB/USDT": {
+                "ask": 450.25,
+                "ask_size": 0.1493,
+                "bid": 450.21,
+                "bid_size": 1.322,
+                "received_ms": 1796732012401,
+                "source": "bitget_spot_orderbook",
+                "top_ask_notional_usdt": 67.222325,
+                "top_bid_notional_usdt": 595.17762,
+                "ts": 1796732012341
+              },
+              "BTC/USDT": {
+                "ask": 47898.65,
+                "ask_size": 0.226051,
+                "bid": 47898.64,
+                "bid_size": 0.245751,
+                "received_ms": 1796732012035,
+                "source": "bitget_spot_orderbook",
+                "top_ask_notional_usdt": 10827.537731,
+                "top_bid_notional_usdt": 11771.138679,
+                "ts": 1796732011936
+              },
+              "ETH/USDT": {
+                "ask": 1456.43,
+                "ask_size": 16.2045,
+                "bid": 1456.42,
+                "bid_size": 3.238,
+                "received_ms": 1796732012159,
+                "source": "bitget_spot_orderbook",
+                "top_ask_notional_usdt": 23600.719935,
+                "top_bid_notional_usdt": 4715.88796,
+                "ts": 1796732011481
+              },
+              "SOL/USDT": {
+                "ask": 60.3,
+                "ask_size": 69.1942,
+                "bid": 60.29,
+                "bid_size": 14.74,
+                "received_ms": 1796732012281,
+                "source": "bitget_spot_orderbook",
+                "top_ask_notional_usdt": 4172.41026,
+                "top_bid_notional_usdt": 888.6746,
+                "ts": 1796732011257
               }
             },
             "trades": 0,
@@ -7547,7 +7663,7 @@
         "cash": 10000.0,
         "end_ms": 1802547247202,
         "finalized": false,
-        "last_candle_ms": 1796702400000,
+        "last_candle_ms": 1796716800000,
         "outages": [],
         "qty": {
           "BNB/USDT": 0.0,
@@ -10564,6 +10680,64 @@
                 "top_ask_notional_usdt": 8548.67378,
                 "top_bid_notional_usdt": 1104.090285,
                 "ts": 1796717611265
+              }
+            },
+            "trades": 0,
+            "weights": {
+              "BNB/USDT": 0.0,
+              "BTC/USDT": 0.0,
+              "ETH/USDT": 0.0,
+              "SOL/USDT": 0.0
+            }
+          },
+          {
+            "candle_ms": 1796716800000,
+            "nav": 10000.0,
+            "observed_ms": 1796731861213,
+            "quotes": {
+              "BNB/USDT": {
+                "ask": 450.25,
+                "ask_size": 0.1493,
+                "bid": 450.21,
+                "bid_size": 1.322,
+                "received_ms": 1796732012401,
+                "source": "bitget_spot_orderbook",
+                "top_ask_notional_usdt": 67.222325,
+                "top_bid_notional_usdt": 595.17762,
+                "ts": 1796732012341
+              },
+              "BTC/USDT": {
+                "ask": 47898.65,
+                "ask_size": 0.226051,
+                "bid": 47898.64,
+                "bid_size": 0.245751,
+                "received_ms": 1796732012035,
+                "source": "bitget_spot_orderbook",
+                "top_ask_notional_usdt": 10827.537731,
+                "top_bid_notional_usdt": 11771.138679,
+                "ts": 1796732011936
+              },
+              "ETH/USDT": {
+                "ask": 1456.43,
+                "ask_size": 16.2045,
+                "bid": 1456.42,
+                "bid_size": 3.238,
+                "received_ms": 1796732012159,
+                "source": "bitget_spot_orderbook",
+                "top_ask_notional_usdt": 23600.719935,
+                "top_bid_notional_usdt": 4715.88796,
+                "ts": 1796732011481
+              },
+              "SOL/USDT": {
+                "ask": 60.3,
+                "ask_size": 69.1942,
+                "bid": 60.29,
+                "bid_size": 14.74,
+                "received_ms": 1796732012281,
+                "source": "bitget_spot_orderbook",
+                "top_ask_notional_usdt": 4172.41026,
+                "top_bid_notional_usdt": 888.6746,
+                "ts": 1796732011257
               }
             },
             "trades": 0,
@@ -25501,6 +25675,139 @@
           "top_ask_notional_usdt": 8548.67378,
           "top_bid_notional_usdt": 1104.090285,
           "ts": 1796717611265
+        }
+      },
+      "trades": 0,
+      "weights": {
+        "BNB/USDT": 0.0,
+        "BTC/USDT": 0.0,
+        "ETH/USDT": 0.0,
+        "SOL/USDT": 0.0
+      }
+    },
+    {
+      "candle_ms": 1796716800000,
+      "decision_trace": {
+        "actual_signal_parity": true,
+        "assets": {
+          "BNB/USDT": {
+            "above_sma200": false,
+            "after_10pp_weight": 0.0,
+            "annualized_vol": 0.7465694419540022,
+            "close": 450.13,
+            "eligible": false,
+            "final_30pp_weight": 0.0,
+            "momentum_votes": 0,
+            "preband_weight": 0.0,
+            "ret_90d": -0.4001465884861407,
+            "top_two": false
+          },
+          "BTC/USDT": {
+            "above_sma200": false,
+            "after_10pp_weight": 0.0,
+            "annualized_vol": 0.750096122986559,
+            "close": 47879.66,
+            "eligible": false,
+            "final_30pp_weight": 0.0,
+            "momentum_votes": 0,
+            "preband_weight": 0.0,
+            "ret_90d": -0.39644943860449244,
+            "top_two": false
+          },
+          "ETH/USDT": {
+            "above_sma200": false,
+            "after_10pp_weight": 0.0,
+            "annualized_vol": 0.8324719384354066,
+            "close": 1458.5,
+            "eligible": false,
+            "final_30pp_weight": 0.0,
+            "momentum_votes": 0,
+            "preband_weight": 0.0,
+            "ret_90d": -0.4168682406093197,
+            "top_two": false
+          },
+          "SOL/USDT": {
+            "above_sma200": false,
+            "after_10pp_weight": 0.0,
+            "annualized_vol": 0.8622081476354665,
+            "close": 60.36,
+            "eligible": false,
+            "final_30pp_weight": 0.0,
+            "momentum_votes": 0,
+            "preband_weight": 0.0,
+            "ret_90d": -0.4210071942446043,
+            "top_two": false
+          }
+        },
+        "btc_above_sma200": false,
+        "btc_positive_90d": false,
+        "btc_regime_on": false,
+        "candle_ms": 1796716800000,
+        "historical_btc_regime_on_last_30_bars": 0,
+        "reason": "BTC_REGIME_OFF",
+        "shadow_alternative_signals_not_pnl": {
+          "20pp": {
+            "BNB/USDT": 0.0,
+            "BTC/USDT": 0.0,
+            "ETH/USDT": 0.0,
+            "SOL/USDT": 0.0
+          },
+          "25pp": {
+            "BNB/USDT": 0.0,
+            "BTC/USDT": 0.0,
+            "ETH/USDT": 0.0,
+            "SOL/USDT": 0.0
+          }
+        },
+        "signal_only": true,
+        "version": 1
+      },
+      "nav": 10000.0,
+      "observed_ms": 1796731861213,
+      "quotes": {
+        "BNB/USDT": {
+          "ask": 450.25,
+          "ask_size": 0.1493,
+          "bid": 450.21,
+          "bid_size": 1.322,
+          "received_ms": 1796732012401,
+          "source": "bitget_spot_orderbook",
+          "top_ask_notional_usdt": 67.222325,
+          "top_bid_notional_usdt": 595.17762,
+          "ts": 1796732012341
+        },
+        "BTC/USDT": {
+          "ask": 47898.65,
+          "ask_size": 0.226051,
+          "bid": 47898.64,
+          "bid_size": 0.245751,
+          "received_ms": 1796732012035,
+          "source": "bitget_spot_orderbook",
+          "top_ask_notional_usdt": 10827.537731,
+          "top_bid_notional_usdt": 11771.138679,
+          "ts": 1796732011936
+        },
+        "ETH/USDT": {
+          "ask": 1456.43,
+          "ask_size": 16.2045,
+          "bid": 1456.42,
+          "bid_size": 3.238,
+          "received_ms": 1796732012159,
+          "source": "bitget_spot_orderbook",
+          "top_ask_notional_usdt": 23600.719935,
+          "top_bid_notional_usdt": 4715.88796,
+          "ts": 1796732011481
+        },
+        "SOL/USDT": {
+          "ask": 60.3,
+          "ask_size": 69.1942,
+          "bid": 60.29,
+          "bid_size": 14.74,
+          "received_ms": 1796732012281,
+          "source": "bitget_spot_orderbook",
+          "top_ask_notional_usdt": 4172.41026,
+          "top_bid_notional_usdt": 888.6746,
+          "ts": 1796732011257
         }
       },
       "trades": 0,
