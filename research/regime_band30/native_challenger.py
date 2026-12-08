@@ -263,6 +263,41 @@ def summary(state):
                              "blocked_checks":b["blocked_checks"]} for sym,b in state.get(VERSION,{}).items()},
             "paper_approved":False,"live_allowed":False}
 
+def recover_native_gaps(ex, sym, frame, now, fetch, max_requests=3):
+    """Recover exact missing Bitget 4h opens only, prioritizing the newest gaps.
+
+    No interpolation or symbol substitution. One failed page does not discard
+    the valid short-window evidence. Keep a separate bounded source receipt.
+    """
+    end=(now//BAR)*BAR;start=end-(max(WINDOWS)+16)*BAR
+    expected=set(range(start,end,BAR))
+    g=clean(frame,now)
+    g=g.loc[g.index.isin(expected)]
+    original=set(g.index)
+    blocked=set();failures=[];attempts=0
+    for _ in range(max_requests):
+        missing=expected-set(g.index)-blocked
+        if not missing:break
+        hi=max(missing);lo=hi
+        while lo-BAR in missing and (hi-lo)//BAR<196:lo-=BAR
+        target=set(range(lo,hi+BAR,BAR))
+        blocked.update(target);attempts+=1
+        try:
+            rows=fetch(ex.fetch_ohlcv,sym,"4h",since=lo-BAR,
+                       limit=min(200,len(target)+3),params={"useHistoryEndpoint":True})
+            batch=pd.DataFrame(rows,columns=["ts","o","h","l","c","v"])
+            candidate=clean(batch,now)
+            candidate=candidate.loc[candidate.index.isin(target-set(g.index))]
+            if not candidate.empty:g=pd.concat([g,candidate]).sort_index()
+        except Exception as exc:failures.append(type(exc).__name__)
+    contiguous=0
+    while end-(contiguous+1)*BAR in g.index:contiguous+=1
+    health={"requested_bars":len(expected),"exact_bars":len(g),"recovered_bars":len(set(g.index)-original),
+            "missing_bars":len(expected)-len(g),"latest_contiguous_bars":contiguous,
+            "repair_requests":attempts,"repair_errors":failures,"source":"BITGET_4H_ONLY"}
+    return g.reset_index(),health
+
+
 def main():
     import argparse,json,time
     from pathlib import Path
@@ -273,7 +308,7 @@ def main():
         from paper import SYMBOLS,_fetch_retry
     ap=argparse.ArgumentParser();ap.add_argument("--state",required=True,type=Path);ap.add_argument("--out",required=True,type=Path);a=ap.parse_args()
     state=json.loads(a.state.read_text()) if a.state.exists() else {}
-    now=int(time.time()*1000);end=(now//BAR)*BAR;errors={}
+    now=int(time.time()*1000);end=(now//BAR)*BAR;errors={};coverage={}
     ex=ccxt.bitget({"enableRateLimit":True,"timeout":20000})
     for sym in SYMBOLS:
         try:
@@ -281,17 +316,20 @@ def main():
             # or import the incumbent simulated orders/positions.
             rows=[];cursor=end-(max(WINDOWS)+16)*BAR
             for _ in range(10):
-                batch=_fetch_retry(ex.fetch_ohlcv,sym,"4h",since=cursor,limit=200)
+                try:batch=_fetch_retry(ex.fetch_ohlcv,sym,"4h",since=cursor,limit=200)
+                except Exception as exc:
+                    errors[sym]="INITIAL_PAGE_"+type(exc).__name__;break
                 new=[r for r in batch if cursor<=int(r[0])<end]
                 if not new:break
-                rows.extend(new);cursor=int(new[-1][0])+BAR
+                rows.extend(new);cursor=max(int(r[0]) for r in new)+BAR
                 if cursor>=end:break
             frame=pd.DataFrame(rows,columns=["ts","o","h","l","c","v"])
+            frame,coverage[sym]=recover_native_gaps(ex,sym,frame,now,lambda fn,*a,**k:fn(*a,**k))
             observe(state,sym,frame,now)
             observe_dynamic(state,sym,frame,now)
             if frame.empty or frame.ts.max()+BAR!=end:errors[sym]="WAITING_FRESH_CLOSED_CANDLE"
         except Exception as exc:errors[sym]=type(exc).__name__
-    report=summary(state)|{"dynamic_exit_research":dynamic_summary(state),"source_errors":errors,"observed_ms":now}
+    report=summary(state)|{"dynamic_exit_research":dynamic_summary(state),"source_errors":errors,"source_coverage_v1":coverage,"observed_ms":now}
     a.state.parent.mkdir(parents=True,exist_ok=True)
     a.state.write_text(json.dumps(state,separators=(",",":"),allow_nan=False))
     a.out.parent.mkdir(parents=True,exist_ok=True)
